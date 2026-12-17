@@ -19,6 +19,11 @@
  *   node scripts/comparer.mjs diagnostic-alignement --fixture tpe-artisan --simule
  *   node scripts/comparer.mjs diagnostic-alignement --simule --sortie run.json
  *
+ * Simulé, un juge relit ensuite chaque entretien avec la fiche entière : la
+ * question creuse-t-elle le miroir, la réponse apporte-t-elle un fait neuf,
+ * quels faits sur la personne sont sortis, le dernier miroir nomme-t-il le bon
+ * écart (`juge-profondeur.mjs`). Une question comprise peut ne rien apprendre.
+ *
  * `--sortie` écrit aussi les entretiens bruts en JSON, pour les relire.
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
@@ -28,11 +33,13 @@ import { createAnthropic } from '@ai-sdk/anthropic'
 import { generateText, jsonSchema, Output } from 'ai'
 
 import { consigneDirigeant, messagesDirigeant, ReponseDirigeant, tauxCompris } from './dirigeant-simule.mjs'
+import { bilanProfondeur, consigneJuge, JugementProfondeur, transcription } from './juge-profondeur.mjs'
 import { loadCartographies, ROOT } from './load.mjs'
 
 const MODELE = process.env.ATLAS_ENTRETIEN_MODEL ?? 'claude-haiku-4-5'
-// Le dirigeant simulé juge la clarté des questions : un modèle plus fort que
-// l'intervieweur, pour qu'une question floue ne passe pas par complaisance.
+// Le dirigeant simulé juge la clarté des questions, et le même modèle juge leur
+// profondeur : plus fort que l'intervieweur, pour qu'une question floue ou vide
+// ne passe pas par complaisance.
 const MODELE_DIRIGEANT = process.env.ATLAS_DIRIGEANT_MODEL ?? 'claude-sonnet-5-5'
 
 const args = process.argv.slice(2)
@@ -72,6 +79,17 @@ const repondre = async (echanges) => {
     output: Output.object({ schema: ReponseDirigeant }),
   })
   return output
+}
+
+/** Le juge relit l'entretien fini, la fiche entière sous les yeux. */
+const juger = async (relances) => {
+  const { output } = await generateText({
+    model: anthropic(MODELE_DIRIGEANT),
+    system: consigneJuge(jeu.fiche),
+    prompt: transcription(relances),
+    output: Output.object({ schema: JugementProfondeur }),
+  })
+  return { ...output, bilan: bilanProfondeur(output, jeu.fiche.personne.length) }
 }
 
 const dossierVariantes = join(ROOT, 'content/cartographies', identifiant, 'variantes')
@@ -192,7 +210,8 @@ const jouer = async ({ nom, texte, structure }) => {
   }
 
   const comprehension = simule ? tauxCompris(relances.filter((r) => r.compris).map((r) => r.compris)) : null
-  return { nom, relances, total, comprehension }
+  const profondeur = simule ? await juger(relances) : null
+  return { nom, relances, total, comprehension, profondeur }
 }
 
 const modeles = simule ? `intervieweur ${MODELE} · dirigeant simulé ${MODELE_DIRIGEANT}` : `modèle : ${MODELE}`
@@ -205,9 +224,10 @@ for (const nom of demandees) resultats.push(await jouer(gabaritDe(nom)))
 
 /** Simulé, chaque variante a ses propres réponses : on lit un entretien à la fois. */
 const imprimerSimule = () => {
-  for (const { nom, relances } of resultats) {
+  for (const { nom, relances, profondeur } of resultats) {
     console.log(`\n══ [${nom}] ${'═'.repeat(60)}`)
     relances.forEach(({ miroir, question, termine, muet, reponse, compris, raison }, index) => {
+      const juge = profondeur.questions.find(({ tour }) => tour === index + 1)
       console.log(`\n  TOUR ${index + 1}`)
       if (miroir) console.log(`    miroir   : ${miroir}`)
       if (termine) {
@@ -221,7 +241,9 @@ const imprimerSimule = () => {
       console.log(`    question : ${question}`)
       console.log(`    réponse  : ${reponse}`)
       console.log(`    compris  : ${compris} · ${raison}`)
+      if (juge) console.log(`    creuse   : relie ${juge.relie} · apporte ${juge.apporte} · ${juge.raison}`)
     })
+    console.log(`\n  dernier miroir : écart ${profondeur.ecart} · ${profondeur.raison_ecart}`)
   }
 }
 
@@ -271,12 +293,22 @@ console.log(`\n  Les six premières colonnes sont des défauts : moins il y en a
 console.log(`  « affirme » compte les relances qui posent une affirmation avant de questionner.`)
 
 if (simule) {
+  const pourcent = (valeur) => (valeur === null ? 'sans objet' : `${Math.round(valeur * 100)} %`)
   console.log(`\n\n══ COMPRÉHENSION ${'═'.repeat(55)}\n`)
   for (const { nom, comprehension } of resultats) {
     const { questions, oui, partiel, non, taux } = comprehension
-    const pourcent = taux === null ? 'sans objet' : `${Math.round(taux * 100)} %`
-    console.log(`  ${nom.padEnd(20)} ${questions} questions · oui ${oui} · partiel ${partiel} · non ${non} · compris ${pourcent}`)
+    console.log(`  ${nom.padEnd(20)} ${questions} questions · oui ${oui} · partiel ${partiel} · non ${non} · compris ${pourcent(taux)}`)
   }
+
+  console.log(`\n\n══ PROFONDEUR ${'═'.repeat(58)}\n`)
+  for (const { nom, profondeur } of resultats) {
+    const { relie, apporte, reveles, faits, ecart } = profondeur.bilan
+    console.log(
+      `  ${nom.padEnd(20)} relie ${pourcent(relie)} · apporte ${pourcent(apporte)} · faits révélés ${reveles}/${faits} · écart ${ecart}`
+    )
+  }
+  console.log(`\n  relie : la question vérifie le miroir ou creuse la réponse d'avant.`)
+  console.log(`  apporte : la réponse livre un fait neuf. Faits révélés : sur la personne, d'après la fiche.`)
 }
 
 if (sortie) {
