@@ -126,7 +126,8 @@ const jouer = async ({ nom, texte, structure }) => {
       ? (resultat.output.question ?? '')
       : resultat.text.split('\n').filter((l) => l.trim()).slice(-4).join('\n               ')
 
-    relances.push({ miroir, question })
+    const termine = structure ? resultat.output.termine === true : false
+    relances.push({ miroir, question, termine })
     for (const [cle, valeur] of Object.entries(releverDefauts(miroir, question))) total[cle] += valeur
 
     messages.push({
@@ -137,12 +138,18 @@ const jouer = async ({ nom, texte, structure }) => {
     if (structure) {
       carte = resultat.output.axes.map((a) => `${a.id} ${a.score}/10 confiance ${a.confiance}`).join(' · ')
     }
+    // Le moteur clôt l'entretien dès que le modèle conclut : continuer à lui
+    // servir des réponses jouerait des tours qui n'existent pas en production.
+    if (termine) break
   }
 
   return { nom, relances, total }
 }
 
-console.log(`Cartographie : ${identifiant} · jeu : ${jeu.nom} · ${reponses.length} tours · modèle : ${MODELE}\n`)
+const { min, max } = cartographie.meta.tours
+console.log(
+  `Cartographie : ${identifiant} · jeu : ${jeu.nom} · ${reponses.length} tours · bornes ${min} à ${max} · modèle : ${MODELE}\n`
+)
 
 const resultats = []
 for (const nom of demandees) resultats.push(await jouer(gabaritDe(nom)))
@@ -150,11 +157,28 @@ for (const nom of demandees) resultats.push(await jouer(gabaritDe(nom)))
 for (let tour = 0; tour < reponses.length; tour += 1) {
   console.log(`\n══ TOUR ${tour + 1} ${'═'.repeat(60)}`)
   for (const { nom, relances } of resultats) {
-    const { miroir, question } = relances[tour]
     console.log(`\n  [${nom}]`)
+    if (tour >= relances.length) {
+      console.log('    (entretien déjà conclu)')
+      continue
+    }
+    const { miroir, question, termine } = relances[tour]
     if (miroir) console.log(`    miroir   : ${miroir}`)
-    console.log(`    question : ${question}`)
+    console.log(termine ? '    conclut  : oui, aucune question' : `    question : ${question}`)
   }
+  console.log(`\n  réponse jouée : ${reponses[tour]}`)
+}
+
+// Le numéro de l'appel qui conclut compte aussi l'ouverture : la personne a
+// donc répondu à une question de moins.
+console.log(`\n\n══ CONCLUSION ${'═'.repeat(58)}\n`)
+for (const { nom, relances } of resultats) {
+  const fin = relances.findIndex(({ termine }) => termine)
+  const verdict =
+    fin >= 0
+      ? `conclut à l'appel ${fin + 1}, après ${fin} questions`
+      : `ne conclut pas en ${relances.length} appels : ${relances.length} questions posées`
+  console.log(`  ${nom.padEnd(20)} ${verdict}`)
 }
 
 console.log(`\n\n══ DÉFAUTS DE FORME ${'═'.repeat(52)}\n`)

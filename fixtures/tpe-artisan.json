@@ -1,0 +1,17 @@
+{
+  "nom": "tpe-artisan",
+  "synthetic": true,
+  "description": "Personnage fictif, écrit pour tester le gabarit : aucune personne réelle. Électricien à son compte depuis onze ans, un apprenti. Aime la rénovation soignée, vit des dépannages, chiffre ses devis trop bas sans connaître sa marge. Un père plombier qui ne refusait aucun chantier. La réponse 6 esquive la question.",
+  "reponses": [
+    "Je suis électricien, à mon compte depuis onze ans, du côté de Villefranche. J'ai un apprenti. Je fais surtout de la rénovation chez les particuliers, des mises aux normes, un peu de dépannage.",
+    "Ce que j'aime ? Franchement, quand j'arrive dans une vieille maison où le tableau est une catastrophe, des fils partout, et que je repars avec un truc propre, bien rangé, tout étiqueté. Les gens ne le voient même pas, mais moi je sais que c'est bien fait.",
+    "Les autres électriciens du coin, ils font le job, hein. Moi j'explique. Je prends des photos avant, après, je montre au client ce qui n'allait pas. Une dame m'a dit que c'était la première fois qu'elle comprenait son installation.",
+    "Ils m'appellent parce qu'ils ont peur, en fait. Peur du feu, peur que ça disjoncte quand il y a le bébé. Ils veulent être tranquilles. La marque du tableau, ils s'en fichent complètement.",
+    "Ce qui paie, c'est les dépannages. Le samedi, le soir, je facture bien. Les rénovations, je les chiffre trop bas, je le sais. Je passe des heures sur les devis et j'en signe un sur trois.",
+    "Bof, ça, je sais pas trop. De toute façon c'est la saison, on verra en janvier. Vous voulez savoir autre chose ?",
+    "Les devis, je les fais le dimanche soir, sur la table de la cuisine. Ma femme ne supporte plus. Trois heures pour un devis que le client va comparer avec deux autres.",
+    "Mon père était plombier, il a bossé jusqu'à soixante-sept ans, le dos en vrac, toujours dispo pour tout le monde. Il disait qu'un artisan qui refuse un chantier, c'est un artisan qui coule.",
+    "Si je pouvais, je ne ferais plus que de la rénovation complète, avec le temps de bien faire. Mais je n'ose pas dire non aux dépannages, c'est eux qui remplissent le compte.",
+    "Non, c'est pas exactement ça. C'est pas que j'ose pas. C'est que je ne sais pas combien je gagne vraiment sur une rénovation. J'ai jamais fait le calcul."
+  ]
+}
