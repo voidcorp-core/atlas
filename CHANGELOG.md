@@ -2,6 +2,13 @@
 
 Toutes les modifications notables de ce projet seront documentées dans ce fichier.
 
+## [3.2.0](https://github.com/voidcorp-core/atlas/compare/v3.1.0...v3.2.0) (2026-12-17)
+
+
+### Ajouté
+
+* **ressources:** type ressource livré en skill, et pilote « Fixer vos prix » ([#48](https://github.com/voidcorp-core/atlas/issues/48)) ([8c6fc21](https://github.com/voidcorp-core/atlas/commit/8c6fc2113dffbeda4bd92b16436b380e784296e9))
+
 ## [3.1.0](https://github.com/voidcorp-core/atlas/compare/v3.0.1...v3.1.0) (2026-10-30)
 
 
