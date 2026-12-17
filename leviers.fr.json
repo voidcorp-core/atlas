@@ -1,0 +1,27 @@
+[
+  {
+    "id": "trouver-des-clients",
+    "libelle": "Trouver des clients",
+    "renvoi": "Réservez un appel gratuit de 15 minutes avec Void Edge pour choisir le canal qui vous amènera vos prochains clients."
+  },
+  {
+    "id": "vendre-plus",
+    "libelle": "Vendre plus, et mieux",
+    "renvoi": "Réservez un appel gratuit de 15 minutes avec Void Edge pour revoir vos prix et vos offres à partir de votre cas précis."
+  },
+  {
+    "id": "gagner-du-temps",
+    "libelle": "Gagner du temps",
+    "renvoi": "Réservez un appel gratuit de 15 minutes avec Void Edge pour repérer les tâches que l'IA peut prendre en charge dans votre entreprise."
+  },
+  {
+    "id": "savoir-ou-vous-en-etes",
+    "libelle": "Savoir où vous en êtes",
+    "renvoi": "Réservez un appel gratuit de 15 minutes avec Void Edge pour choisir les chiffres à suivre et la façon simple de les relever chaque semaine."
+  },
+  {
+    "id": "savoir-ou-vous-allez",
+    "libelle": "Savoir où vous allez",
+    "renvoi": "Réservez un appel gratuit de 15 minutes avec Void Edge pour traduire votre cap en décisions concrètes pour les mois à venir."
+  }
+]

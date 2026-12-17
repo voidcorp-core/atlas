@@ -108,3 +108,21 @@ export function loadCartographies() {
     return { meta, documents, directory: id }
   })
 }
+
+/**
+ * Ressources : la boîte à outils des dirigeants de TPE, chacune livrée en skill
+ * installable et essayable une fois sur le site.
+ *
+ * Français seul, par décision : la règle de parité FR/EN des autres types ne
+ * s'applique pas ici. Une ressource n'a donc que `meta.json` et `fr.md`.
+ */
+export function loadRessources() {
+  const base = join(ROOT, 'content/ressources')
+
+  return directoriesIn(base).map((id) => {
+    const meta = readJson(join(base, id, 'meta.json'))
+    const file = join(base, id, 'fr.md')
+    if (!existsSync(file)) throw new Error(`ressource ${id} : fr.md manquant`)
+    return { meta, document: parseDocument(readFileSync(file, 'utf8'), `${id}/fr.md`), directory: id }
+  })
+}

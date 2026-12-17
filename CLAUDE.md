@@ -24,8 +24,12 @@ raw.githubusercontent.com les sert directement au site. Ne jamais les éditer.
 ```
 content/prompts/<id>/{meta.json,fr.md,en.md}
 content/guides/<slug>/{meta.json,fr.md,en.md}
+content/ressources/<id>/{meta.json,fr.md}
 content/tools/<id>.json
 ```
+
+Les ressources sont en français seul : la parité FR/EN ne s'applique pas à elles.
+Leur corps devient un `SKILL.md` installable, sans aucun jeton `{{…}}`.
 
 Le partage est délibéré : `meta.json` porte ce qui est structurel et n'existe
 qu'une fois (catégorie, difficulté, labels, variables) ; les `.md` portent ce qui

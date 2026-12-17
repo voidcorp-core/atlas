@@ -1,0 +1,18 @@
+[
+  {
+    "id": "artisan",
+    "libelle": "Artisan"
+  },
+  {
+    "id": "cabinet",
+    "libelle": "Cabinet"
+  },
+  {
+    "id": "commerce",
+    "libelle": "Commerce"
+  },
+  {
+    "id": "immobilier",
+    "libelle": "Immobilier"
+  }
+]
