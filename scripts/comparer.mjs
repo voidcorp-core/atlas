@@ -25,6 +25,12 @@
  * écart (`juge-profondeur.mjs`). Une question comprise peut ne rien apprendre.
  *
  * `--sortie` écrit aussi les entretiens bruts en JSON, pour les relire.
+ *
+ * L'intervieweur se règle comme en production : `ATLAS_ENTRETIEN_MODEL`, puis
+ * `ATLAS_ENTRETIEN_EFFORT` (low, medium, high) et `ATLAS_ENTRETIEN_REFLEXION`
+ * (adaptive ou disabled) pour un modèle qui réfléchit. Chaque tour est
+ * chronométré : un modèle plus juste qui fait attendre la personne n'est pas
+ * forcément un gain.
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -37,6 +43,25 @@ import { bilanProfondeur, consigneJuge, JugementProfondeur, transcription } from
 import { loadCartographies, ROOT } from './load.mjs'
 
 const MODELE = process.env.ATLAS_ENTRETIEN_MODEL ?? 'claude-haiku-4-5'
+
+/** Un réglage inconnu arrête le script : sinon le modèle tournerait avec son défaut sans que rien ne le dise. */
+const reglage = (nom, permis) => {
+  const valeur = process.env[nom]
+  if (valeur === undefined || valeur === '') return undefined
+  if (!permis.includes(valeur)) {
+    console.error(`${nom} vaut « ${valeur} », attendu : ${permis.join(', ')}`)
+    process.exit(1)
+  }
+  return valeur
+}
+const EFFORT = reglage('ATLAS_ENTRETIEN_EFFORT', ['low', 'medium', 'high'])
+const REFLEXION = reglage('ATLAS_ENTRETIEN_REFLEXION', ['adaptive', 'disabled'])
+const OPTIONS_INTERVIEWEUR = {
+  anthropic: {
+    ...(EFFORT ? { effort: EFFORT } : {}),
+    ...(REFLEXION ? { thinking: { type: REFLEXION } } : {}),
+  },
+}
 // Le dirigeant simulé juge la clarté des questions, et le même modèle juge leur
 // profondeur : plus fort que l'intervieweur, pour qu'une question floue ou vide
 // ne passe pas par complaisance.
@@ -166,12 +191,15 @@ const jouer = async ({ nom, texte, structure }) => {
           .replaceAll('{{CARTE_PRECEDENTE}}', carte)
       : texte
 
+    const debut = performance.now()
     const resultat = await generateText({
       model: anthropic(MODELE),
       system: systeme,
       messages,
+      providerOptions: OPTIONS_INTERVIEWEUR,
       ...(structure ? { output: Output.object({ schema: SCHEMA }) } : {}),
     })
+    const ms = Math.round(performance.now() - debut)
 
     const miroir = structure ? resultat.output.miroir : ''
     // Une variante en texte libre n'isole pas sa relance : extraire « la
@@ -182,7 +210,7 @@ const jouer = async ({ nom, texte, structure }) => {
       : resultat.text.split('\n').filter((l) => l.trim()).slice(-4).join('\n               ')
 
     const termine = structure ? resultat.output.termine === true : false
-    const relance = { miroir, question, termine }
+    const relance = { miroir, question, termine, ms }
     relances.push(relance)
     for (const [cle, valeur] of Object.entries(releverDefauts(miroir, question))) total[cle] += valeur
     // Le moteur clôt l'entretien dès que le modèle conclut : continuer à lui
@@ -214,7 +242,9 @@ const jouer = async ({ nom, texte, structure }) => {
   return { nom, relances, total, comprehension, profondeur }
 }
 
-const modeles = simule ? `intervieweur ${MODELE} · dirigeant simulé ${MODELE_DIRIGEANT}` : `modèle : ${MODELE}`
+const reglages = [EFFORT && `effort ${EFFORT}`, REFLEXION && `réflexion ${REFLEXION}`].filter(Boolean).join(', ')
+const intervieweur = reglages ? `${MODELE} (${reglages})` : MODELE
+const modeles = simule ? `intervieweur ${intervieweur} · dirigeant simulé ${MODELE_DIRIGEANT}` : `modèle : ${intervieweur}`
 console.log(
   `Cartographie : ${identifiant} · jeu : ${jeu.nom} · ${appels} tours au plus · bornes ${min} à ${max} · ${modeles}\n`
 )
@@ -292,6 +322,14 @@ for (const { nom, total } of resultats) {
 console.log(`\n  Les six premières colonnes sont des défauts : moins il y en a, mieux c'est.`)
 console.log(`  « affirme » compte les relances qui posent une affirmation avant de questionner.`)
 
+console.log(`\n\n══ DURÉE ${'═'.repeat(63)}\n`)
+for (const { nom, relances } of resultats) {
+  const durees = relances.map(({ ms }) => ms).sort((a, b) => a - b)
+  const mediane = durees[Math.floor((durees.length - 1) / 2)]
+  console.log(`  ${nom.padEnd(20)} ${durees.length} tours · médiane ${mediane} ms · plus long ${durees.at(-1)} ms`)
+}
+console.log(`\n  Réponse complète de l'intervieweur, sans le flux : la personne voit le début plus tôt.`)
+
 if (simule) {
   const pourcent = (valeur) => (valeur === null ? 'sans objet' : `${Math.round(valeur * 100)} %`)
   console.log(`\n\n══ COMPRÉHENSION ${'═'.repeat(55)}\n`)
@@ -316,7 +354,12 @@ if (sortie) {
     cartographie: identifiant,
     jeu: jeu.nom,
     mode: simule ? 'simule' : 'rejeu',
-    modeles: { intervieweur: MODELE, dirigeant: simule ? MODELE_DIRIGEANT : null },
+    modeles: {
+      intervieweur: MODELE,
+      effort: EFFORT ?? null,
+      reflexion: REFLEXION ?? null,
+      dirigeant: simule ? MODELE_DIRIGEANT : null,
+    },
     variantes: resultats,
   }
   writeFileSync(sortie, `${JSON.stringify(brut, null, 2)}\n`)
