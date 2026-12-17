@@ -1,7 +1,7 @@
 {
   "nom": "tpe-cabinet",
   "synthetic": true,
-  "description": "Personnage fictif, écrit pour tester le gabarit : aucune personne réelle. Expert-comptable à la tête d'un cabinet de quatre personnes. Aime le conseil, que ses clients viennent chercher, mais ne le facture pas : le forfait paie la production. Peur de faire payer ce qui était offert. La réponse 6 esquive la question.",
+  "description": "Personnage fictif, écrit pour tester le gabarit : aucune personne réelle. Expert-comptable à la tête d'un cabinet de quatre personnes, lui compris. Aime le conseil, que ses clients viennent chercher, mais ne le facture pas : le forfait paie la production. Peur de faire payer ce qui était offert. La réponse 6 esquive la question. Les réponses 7 et 9 parlent du dirigeant lui-même : ce qui l'use, ce qu'il garderait si l'entreprise tournait sans lui.",
   "reponses": [
     "J'ai un cabinet d'expertise comptable à Nantes, on est quatre avec moi. Une petite centaine de clients, surtout des artisans et des commerçants, quelques professions libérales.",
     "Le moment que je préfère, c'est le rendez-vous de bilan. Quand je pose les chiffres devant un client et qu'il comprend enfin pourquoi il n'a pas d'argent sur son compte alors qu'il travaille comme un fou. Là, j'ai l'impression de servir à quelque chose.",
@@ -9,9 +9,9 @@
     "Sur le papier, ils viennent pour la liasse fiscale, l'obligation légale. En vrai, beaucoup viennent parce qu'ils ont besoin de quelqu'un à qui parler de leur boîte. Il y en a un qui m'appelle tous les vendredis à dix-sept heures.",
     "Ce qui paie, c'est la tenue et les déclarations, au forfait. Le conseil, je ne le facture pas. Enfin si, c'est censé être compris dans le forfait. Mais je passe peut-être un tiers de mon temps au téléphone, gratuitement.",
     "Alors ça, c'est une vaste question. Disons que chaque cabinet a son modèle, il n'y a pas de bonne réponse, ça dépend tellement des clients.",
-    "Mes collaboratrices font la saisie et la production. Moi je suis en rendez-vous ou au téléphone toute la journée, et le soir je révise les dossiers. Je sors du bureau à vingt heures en période fiscale.",
+    "Mes collaboratrices font la saisie et la production. Moi je suis en rendez-vous ou au téléphone toute la journée, et le soir je révise les dossiers. Je sors du bureau à vingt heures en période fiscale. Ce qui m'use, c'est la révision du soir. Le téléphone, jamais.",
     "Ce qui m'énerve, c'est quand un client me dit qu'il a vu sur internet un comptable en ligne à soixante euros par mois. Ça me vexe plus que ça ne devrait.",
-    "J'ai déjà pensé à créer une offre de conseil à part, payante. Mais j'ai peur que les clients le prennent mal, qu'ils se disent que je leur fais payer ce qui était gratuit avant.",
+    "Si le cabinet tournait sans moi, je ne garderais que les rendez-vous de bilan et les coups de fil. J'ai déjà pensé à créer une offre de conseil à part, payante. Mais j'ai peur que les clients le prennent mal, qu'ils se disent que je leur fais payer ce qui était gratuit avant.",
     "Peut-être. Mais en vrai, je ne sais pas si les gens paieraient. Je n'ai jamais demandé à personne."
   ]
 }
