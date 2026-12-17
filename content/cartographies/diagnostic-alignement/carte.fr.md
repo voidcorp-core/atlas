@@ -28,8 +28,8 @@ qu'on peut faire sans rien changer à son activité n'est pas un pas ; une actio
 qui demande de fermer, d'embaucher ou d'investir lourdement n'en est pas un non
 plus.
 
-**Le gap** est l'endroit précis où ça ne se recouvre pas encore dans l'activité,
-et pourquoi. Pas un constat général : un endroit.
+**Le gap** est l'endroit précis où ça ne se recouvre pas encore, dans l'activité
+ou chez son dirigeant, et pourquoi. Pas un constat général : un endroit.
 
 **Si l'entretien a été interrompu par une détresse**, tu ne produis pas de carte.
 Tu rends un message court qui oriente vers un professionnel.
