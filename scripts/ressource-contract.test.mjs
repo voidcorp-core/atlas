@@ -156,6 +156,20 @@ test('chaque ressource publiée respecte le contrat du skill', (t) => {
   assert.equal(new Set(rangs).size, rangs.length, 'identifiants uniques')
 })
 
+test('relit dans le SKILL.md la description exacte, même avec des caractères YAML', (t) => {
+  const directory = fixture(t)
+  const ressource = ressourceValide()
+  ressource.front.description =
+    '"Prix : 55 € # devis "signés"" : aide un dirigeant à fixer ses prix. À utiliser quand il en parle.'
+  ecrire(directory, ressource)
+
+  const validation = run(directory, 'validate.mjs')
+  assert.equal(validation.status, 0, validation.stderr)
+  assert.equal(run(directory, 'build.mjs').status, 0)
+  const entree = artefact(directory, 'ressources.fr.json').find(({ id }) => id === ressource.meta.id)
+  assert.equal(lireSkill(entree.skill).front.description, ressource.front.description)
+})
+
 test('publie les libellés des métiers, filtre secondaire du catalogue', (t) => {
   const directory = fixture(t)
   const build = run(directory, 'build.mjs')
@@ -259,6 +273,15 @@ const rejets = [
   }],
   ['un module qui n’est pas un identifiant', /: module - /, (r) => {
     r.meta.module = 'Module 3'
+  }],
+  ['une clé inconnue dans meta.json, qui ferait ignorer un brouillon', /meta\.json : .*Draft/, (r) => {
+    r.meta.Draft = true
+  }],
+  ['une clé inconnue dans le frontmatter', /fr\.md : .*Titre/, (r) => {
+    r.front.Titre = 'Un titre mal orthographié'
+  }],
+  ['une description sur plusieurs lignes', /: description - /, (r) => {
+    r.front.description = 'Aide un dirigeant à fixer ses prix.\nÀ utiliser quand il en parle.'
   }],
 ]
 

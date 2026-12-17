@@ -123,7 +123,9 @@ const skillName = z
 
 const unique = (values) => new Set(values).size === values.length
 
-const ressourceMetaSchema = z.object({
+// Stricts : une clé mal orthographiée serait sinon ignorée en silence. Un
+// `Draft: true` publierait ainsi une ressource censée rester cachée.
+const ressourceMetaSchema = z.strictObject({
   draft: z.boolean().optional(),
   id: skillName,
   levier: z.enum(Object.keys(LEVIERS)),
@@ -135,16 +137,18 @@ const ressourceMetaSchema = z.object({
   module: slug.nullable().optional(),
 })
 
-const ressourceTextSchema = z.object({
+const ressourceTextSchema = z.strictObject({
   titre: z.string().min(1),
   accroche: z.string().min(1).max(120),
   // C'est sur elle que Claude décide de déclencher le skill. 200 caractères est
-  // la limite d'import de claude.ai ; les chevrons y sont refusés.
+  // la limite d'import de claude.ai ; les chevrons y sont refusés. Une seule
+  // ligne, pour que le frontmatter du SKILL.md reste lisible partout.
   description: z
     .string()
     .min(1)
     .max(200)
-    .refine((value) => !/[<>]/.test(value), 'chevrons < et > interdits'),
+    .refine((value) => !/[<>]/.test(value), 'chevrons < et > interdits')
+    .refine((value) => !/[\r\n]/.test(value), 'une seule ligne'),
   gains: gainsSchema,
   exemple: z.object({ avant: z.string().min(1), apres: z.string().min(1) }),
   essai: z.object({
