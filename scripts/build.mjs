@@ -7,9 +7,18 @@
  */
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import YAML from 'yaml'
 
-import { LOCALES, ROOT, loadCartographies, loadGuides, loadPrompts, loadTools } from './load.mjs'
-import { LABELS } from './taxonomy.mjs'
+import {
+  LOCALES,
+  ROOT,
+  loadCartographies,
+  loadGuides,
+  loadPrompts,
+  loadRessources,
+  loadTools,
+} from './load.mjs'
+import { LABELS, LEVIERS } from './taxonomy.mjs'
 import { VARIABLES } from './variables.mjs'
 
 const byOrder = (a, b) => (a.meta?.order ?? a.order) - (b.meta?.order ?? b.order)
@@ -23,6 +32,7 @@ const prompts = loadPrompts().sort(byOrder)
 const guides = loadGuides().filter(({ meta }) => meta.draft !== true).sort(byOrder)
 const tools = loadTools().sort((a, b) => a.order - b.order)
 const cartographies = loadCartographies().filter(({ meta }) => meta.draft !== true).sort(byOrder)
+const ressources = loadRessources().filter(({ meta }) => meta.draft !== true).sort(byOrder)
 
 for (const locale of LOCALES) {
   const promptEntries = prompts.map(({ meta, locales }) => ({
@@ -109,8 +119,42 @@ for (const locale of LOCALES) {
   )
 }
 
+/**
+ * Le SKILL.md complet, tel qu'on l'installe dans Claude : un frontmatter YAML
+ * qui ne porte que `name` et `description`, puis les consignes. Le pliage des
+ * lignes est désactivé pour que la description tienne sur une seule ligne,
+ * lisible par un analyseur naïf autant que par un analyseur YAML.
+ */
+const skill = (name, description, body) =>
+  `---\n${YAML.stringify({ name, description }, { lineWidth: 0 })}---\n\n${body}\n`
+
+// Les ressources sont en français seul : un artefact, sans équivalent anglais.
+write(
+  'ressources.fr.json',
+  ressources.map(({ meta, document: { data, body } }) => ({
+    id: meta.id,
+    levier: meta.levier,
+    metiers: meta.metiers,
+    titre: data.titre,
+    accroche: data.accroche,
+    description: data.description,
+    gains: data.gains,
+    exemple: data.exemple,
+    essai: data.essai,
+    module: meta.module ?? null,
+    consignes: body,
+    skill: skill(meta.id, data.description, body),
+  }))
+)
+write(
+  'leviers.fr.json',
+  Object.entries(LEVIERS).map(([id, { libelle, renvoi }]) => ({ id, libelle, renvoi }))
+)
+
 console.log(`prompts : ${prompts.length}`)
 console.log(`cartographies : ${cartographies.length}`)
 console.log(`guides  : ${guides.length}`)
 console.log(`outils  : ${tools.length}`)
-console.log(`artefacts : ${LOCALES.length * 5} fichiers`)
+console.log(`ressources : ${ressources.length}`)
+console.log(`leviers : ${Object.keys(LEVIERS).length}`)
+console.log(`artefacts : ${LOCALES.length * 5 + 2} fichiers`)

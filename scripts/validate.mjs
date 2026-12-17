@@ -8,12 +8,14 @@
  */
 import { z } from 'zod'
 
-import { LOCALES, loadCartographies, loadGuides, loadPrompts, loadTools } from './load.mjs'
+import { LOCALES, loadCartographies, loadGuides, loadPrompts, loadRessources, loadTools } from './load.mjs'
 import {
   CARTOGRAPHIE_ROLES,
   CATEGORIES,
   DIFFICULTIES,
   LABELS,
+  LEVIERS,
+  METIERS,
   RUNTIME_TOKENS,
   USER_INPUT_TOKEN,
   VARIABLE_TYPES,
@@ -65,6 +67,14 @@ const guideTextSchema = z.object({
   description: z.string().min(1),
 })
 
+// Les trois gains décomposent la promesse pour la page : ce qu'on va savoir,
+// ce qu'on pourra faire, ce que ça coûte. Le nombre est fixe parce qu'une page
+// qui en aligne sept ne promet plus rien de précis. Cartographies et ressources
+// les affichent de la même façon, d'où un seul schéma.
+const gainsSchema = z
+  .array(z.object({ titre: z.string().min(1), detail: z.string().min(20) }))
+  .length(3)
+
 const cartographieMetaSchema = z.object({
   draft: z.boolean().optional(),
   id: slug,
@@ -88,12 +98,7 @@ const cartographieTextSchema = z.object({
   // Sa longueur minimale n'est pas cosmétique, elle rend improbable une
   // promesse creuse en trois mots.
   promesse: z.string().min(80),
-  // Les trois gains décomposent la promesse pour la page : ce qu'on va savoir,
-  // ce qu'on pourra faire, ce que ça coûte. Le nombre est fixe parce qu'une
-  // page qui en aligne sept ne promet plus rien de précis.
-  gains: z
-    .array(z.object({ titre: z.string().min(1), detail: z.string().min(20) }))
-    .length(3),
+  gains: gainsSchema,
   // Les objections à lever avant qu'on confie quelque chose d'intime. Courtes,
   // vérifiables, jamais des arguments de vente.
   garanties: z.array(z.string().min(1).max(90)).min(2).max(4),
@@ -107,6 +112,60 @@ const cartographieTextSchema = z.object({
 })
 
 const cartographieDocumentSchema = z.object({ titre: z.string().min(1) })
+
+// Le nom d'un skill suit les règles de Claude : minuscules, chiffres et tirets,
+// 64 caractères au plus, sans les mots réservés « claude » ni « anthropic ».
+const skillName = z
+  .string()
+  .max(64)
+  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'minuscules, chiffres et tirets')
+  .refine((value) => !/claude|anthropic/.test(value), 'mot réservé (claude, anthropic)')
+
+const unique = (values) => new Set(values).size === values.length
+
+const ressourceMetaSchema = z.object({
+  draft: z.boolean().optional(),
+  id: skillName,
+  levier: z.enum(Object.keys(LEVIERS)),
+  // Vide : la ressource vaut pour tous les métiers.
+  metiers: z.array(z.enum(Object.keys(METIERS))).refine(unique, 'métier en double'),
+  order: z.number().int().nonnegative(),
+  // Clé du futur module de formation Void Edge. Vide tant que la formation
+  // n'est pas découpée : le site renvoie alors vers l'appel de 15 minutes.
+  module: slug.nullable().optional(),
+})
+
+const ressourceTextSchema = z.object({
+  titre: z.string().min(1),
+  accroche: z.string().min(1).max(120),
+  // C'est sur elle que Claude décide de déclencher le skill. 200 caractères est
+  // la limite d'import de claude.ai ; les chevrons y sont refusés.
+  description: z
+    .string()
+    .min(1)
+    .max(200)
+    .refine((value) => !/[<>]/.test(value), 'chevrons < et > interdits'),
+  gains: gainsSchema,
+  exemple: z.object({ avant: z.string().min(1), apres: z.string().min(1) }),
+  essai: z.object({
+    champs: z
+      .array(
+        z.object({
+          nom: z.string().regex(/^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$/, 'nom en MAJUSCULES_SOULIGNÉES'),
+          type: z.enum(VARIABLE_TYPES),
+          libelle: z.string().min(1),
+          exemple: z.string().min(1),
+        })
+      )
+      .min(1)
+      .max(4)
+      .refine((champs) => unique(champs.map(({ nom }) => nom)), 'nom de champ en double'),
+  }),
+})
+
+// Emoji : pictogrammes affichés en emoji par défaut, ou forcés par le
+// sélecteur de variante U+FE0F. Les flèches et symboles typographiques passent.
+const EMOJI = /\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F/u
 
 const toolSchema = z.object({
   id: slug,
@@ -253,6 +312,33 @@ for (const { meta, documents, directory } of cartographies) {
   if (fr !== en) fail(where, `jetons divergents entre locales - FR: ${fr} | EN: ${en}`)
 }
 
+// --- ressources ----------------------------------------------------------
+const ressources = loadRessources()
+const seenRessourceOrders = new Map()
+
+for (const { meta, document, directory } of ressources) {
+  const where = `ressource ${directory}`
+
+  if (check(ressourceMetaSchema, meta, `${where}/meta.json`)) {
+    if (meta.id !== directory) fail(where, `l'identifiant « ${meta.id} » ne correspond pas au dossier`)
+    if (seenRessourceOrders.has(meta.order)) {
+      fail(where, `rang ${meta.order} déjà pris par ${seenRessourceOrders.get(meta.order)}`)
+    }
+    seenRessourceOrders.set(meta.order, directory)
+  }
+
+  check(ressourceTextSchema, document.data, `${where}/fr.md`)
+
+  // Un skill installé n'a pas de formulaire : un jeton y resterait littéral.
+  if (document.body.includes('{{')) {
+    fail(`${where}/fr.md`, 'jeton {{…}} interdit dans les consignes d’un skill')
+  }
+  if (document.body.length < 200) fail(`${where}/fr.md`, 'consignes anormalement courtes')
+
+  const emoji = EMOJI.exec(`${JSON.stringify(meta)}\n${JSON.stringify(document.data)}\n${document.body}`)
+  if (emoji) fail(where, `emoji interdit : ${emoji[0]}`)
+}
+
 // --- outils --------------------------------------------------------------
 const seenTools = new Set()
 for (const tool of loadTools()) {
@@ -270,5 +356,5 @@ if (problems.length > 0) {
 }
 
 console.log(
-  `registre valide : ${prompts.length} prompts, ${cartographies.length} cartographies, ${guides.length} guides, ${seenTools.size} outils`
+  `registre valide : ${prompts.length} prompts, ${cartographies.length} cartographies, ${guides.length} guides, ${ressources.length} ressources, ${seenTools.size} outils`
 )

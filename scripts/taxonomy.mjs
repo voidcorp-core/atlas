@@ -126,3 +126,47 @@ export const RUNTIME_TOKENS = ['TOURS_MIN', 'TOURS_MAX', 'TOUR_COURANT', 'CARTE_
 
 /** Rôles d'un document de Cartographie. Un fichier par rôle et par locale. */
 export const CARTOGRAPHIE_ROLES = ['entretien', 'carte', 'dossier']
+
+/**
+ * Leviers business des ressources, dans l'ordre d'affichage. Fermé.
+ *
+ * Le levier classe une ressource par ce qu'elle rapporte au dirigeant, pas par
+ * la tâche qu'elle exécute. Son `renvoi` invite à l'appel gratuit de 15 minutes
+ * avec Void Edge : le site y pose le lien, le registre n'en porte aucun, pour
+ * que la cible de l'appel à l'action change sans republier le contenu.
+ */
+export const LEVIERS = {
+  'trouver-des-clients': {
+    libelle: 'Trouver des clients',
+    renvoi:
+      'Réservez un appel gratuit de 15 minutes avec Void Edge pour choisir le canal qui vous amènera vos prochains clients.',
+  },
+  'vendre-plus': {
+    libelle: 'Vendre plus, et mieux',
+    renvoi:
+      'Réservez un appel gratuit de 15 minutes avec Void Edge pour revoir vos prix et vos offres à partir de votre cas précis.',
+  },
+  'gagner-du-temps': {
+    libelle: 'Gagner du temps',
+    renvoi:
+      "Réservez un appel gratuit de 15 minutes avec Void Edge pour repérer les tâches que l'IA peut prendre en charge dans votre entreprise.",
+  },
+  'savoir-ou-vous-en-etes': {
+    libelle: 'Savoir où vous en êtes',
+    renvoi:
+      'Réservez un appel gratuit de 15 minutes avec Void Edge pour choisir les chiffres à suivre et la façon simple de les relever chaque semaine.',
+  },
+  'savoir-ou-vous-allez': {
+    libelle: 'Savoir où vous allez',
+    renvoi:
+      'Réservez un appel gratuit de 15 minutes avec Void Edge pour traduire votre cap en décisions concrètes pour les mois à venir.',
+  },
+}
+
+/** Métiers visés par une ressource, filtre secondaire du catalogue. Fermé. */
+export const METIERS = {
+  artisan: 'Artisan',
+  cabinet: 'Cabinet',
+  commerce: 'Commerce',
+  immobilier: 'Immobilier',
+}
