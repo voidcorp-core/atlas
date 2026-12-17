@@ -4,6 +4,6 @@
   "difficulty": "beginner",
   "order": 0,
   "labels": ["positioning", "purpose"],
-  "tours": { "min": 8, "max": 40 },
+  "tours": { "min": 6, "max": 10 },
   "axes": ["passion", "talent", "mission", "profession"]
 }

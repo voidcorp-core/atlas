@@ -32,8 +32,8 @@
       "purpose"
     ],
     "tours": {
-      "min": 8,
-      "max": 40
+      "min": 6,
+      "max": 10
     },
     "axes": [
       {
