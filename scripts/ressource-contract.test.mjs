@@ -24,6 +24,8 @@ const LEVIERS_ATTENDUS = [
   'savoir-ou-vous-allez',
 ]
 
+const METIERS_ATTENDUS = ['artisan', 'cabinet', 'commerce', 'immobilier']
+
 function fixture(t) {
   const directory = mkdtempSync(join(tmpdir(), 'atlas-ressource-'))
   t.after(() => rmSync(directory, { recursive: true, force: true }))
@@ -130,6 +132,7 @@ test('chaque ressource publiée respecte le contrat du skill', (t) => {
   assert.equal(build.status, 0, build.stderr)
 
   const leviers = new Set(artefact(directory, 'leviers.fr.json').map(({ id }) => id))
+  const metiers = new Set(artefact(directory, 'metiers.fr.json').map(({ id }) => id))
   const ressources = artefact(directory, 'ressources.fr.json')
   assert.ok(ressources.length > 0)
 
@@ -144,10 +147,26 @@ test('chaque ressource publiée respecte le contrat du skill', (t) => {
     const noms = entree.essai.champs.map(({ nom }) => nom)
     assert.equal(new Set(noms).size, noms.length, `${entree.id} : champs en double`)
     assert.ok(leviers.has(entree.levier), `${entree.id} : levier ${entree.levier} inconnu`)
+    for (const metier of entree.metiers) {
+      assert.ok(metiers.has(metier), `${entree.id} : métier ${metier} absent de metiers.fr.json`)
+    }
   }
 
   const rangs = ressources.map((entree) => entree.id)
   assert.equal(new Set(rangs).size, rangs.length, 'identifiants uniques')
+})
+
+test('publie les libellés des métiers, filtre secondaire du catalogue', (t) => {
+  const directory = fixture(t)
+  const build = run(directory, 'build.mjs')
+  assert.equal(build.status, 0, build.stderr)
+
+  const metiers = artefact(directory, 'metiers.fr.json')
+  assert.deepEqual(metiers.map(({ id }) => id), METIERS_ATTENDUS)
+  for (const metier of metiers) {
+    assert.deepEqual(Object.keys(metier), ['id', 'libelle'])
+    assert.ok(metier.libelle.length > 0, metier.id)
+  }
 })
 
 test('publie les cinq leviers dans l’ordre, chacun avec son renvoi vers l’appel', (t) => {

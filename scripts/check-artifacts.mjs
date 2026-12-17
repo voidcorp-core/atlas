@@ -13,9 +13,10 @@ const ARTIFACTS = [
   ...['prompts', 'cartographies', 'guides', 'tools', 'labels'].flatMap((resource) =>
     ['fr', 'en'].map((locale) => `${resource}.${locale}.json`)
   ),
-  // Ressources et leviers : français seul.
+  // Ressources, leviers et métiers : français seul.
   'ressources.fr.json',
   'leviers.fr.json',
+  'metiers.fr.json',
 ]
 
 const git = (...args) =>

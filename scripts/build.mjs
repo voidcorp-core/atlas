@@ -18,7 +18,7 @@ import {
   loadRessources,
   loadTools,
 } from './load.mjs'
-import { LABELS, LEVIERS } from './taxonomy.mjs'
+import { LABELS, LEVIERS, METIERS } from './taxonomy.mjs'
 import { VARIABLES } from './variables.mjs'
 
 const byOrder = (a, b) => (a.meta?.order ?? a.order) - (b.meta?.order ?? b.order)
@@ -150,6 +150,11 @@ write(
   'leviers.fr.json',
   Object.entries(LEVIERS).map(([id, { libelle, renvoi }]) => ({ id, libelle, renvoi }))
 )
+// Libellés des métiers, pour le filtre du catalogue : le site ne les duplique pas.
+write(
+  'metiers.fr.json',
+  Object.entries(METIERS).map(([id, libelle]) => ({ id, libelle }))
+)
 
 console.log(`prompts : ${prompts.length}`)
 console.log(`cartographies : ${cartographies.length}`)
@@ -157,4 +162,5 @@ console.log(`guides  : ${guides.length}`)
 console.log(`outils  : ${tools.length}`)
 console.log(`ressources : ${ressources.length}`)
 console.log(`leviers : ${Object.keys(LEVIERS).length}`)
-console.log(`artefacts : ${LOCALES.length * 5 + 2} fichiers`)
+console.log(`metiers : ${Object.keys(METIERS).length}`)
+console.log(`artefacts : ${LOCALES.length * 5 + 3} fichiers`)
