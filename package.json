@@ -19,7 +19,7 @@
     "zod": "^4.6.6"
   },
   "devDependencies": {
-    "@ai-sdk/anthropic": "^4.0.40",
-    "ai": "^7.0.70"
+    "@ai-sdk/anthropic": "^4.0.123",
+    "ai": "^7.1.10"
   }
 }
