@@ -11,7 +11,7 @@ gains:
     detail: Deux ou trois points de contrôle fixés à l'avance, la phrase pour faire le point et la façon de corriger sans reprendre la tâche.
 exemple:
   avant: |-
-    Boutique de prêt-à-porter femme à Bordeaux, avec une vendeuse, Camille, depuis un an. Je fais tout le reste : commandes aux fournisseurs, vitrine tous les quinze jours, Instagram, réassort, caisse du soir. En septembre, j'ai confié la vitrine à Camille. Je l'ai refaite le lendemain, ce n'était pas ce que j'avais en tête, et je ne lui ai rien dit. Depuis, je n'ose plus rien lui confier.
+    Boutique de prêt-à-porter femme à Bordeaux, avec une vendeuse, Camille, depuis un an. Je fais tout le reste : commandes aux fournisseurs, vitrine tous les quinze jours, Instagram, réassort, caisse du soir. En septembre, j'ai confié la vitrine à Camille, en lui disant seulement de s'en occuper. Je l'ai refaite le lendemain, ce n'était pas ce que j'avais en tête, et je ne lui ai rien dit. Depuis, je n'ose plus rien lui confier.
   apres: |-
     **Ce qui coince.** La consigne tenait en un mot, « la vitrine ». Ce que vous aviez en tête n'était écrit nulle part, et la reprise sans explication n'a rien appris à Camille.
 
@@ -29,8 +29,10 @@ exemple:
 
     > Le résultat : une nouvelle vitrine tous les quinze jours, prête le [jour] à l'ouverture.
     > Elle est réussie si : [ce que vous aviez en tête, en trois points, par exemple une couleur dominante].
+    > Vous disposez de : [les pièces de la réserve, le matériel de vitrine, la photo d'une vitrine réussie].
     > Vous décidez seule : les pièces, les associations, la disposition.
     > Vous me demandez avant : [ce que vous voulez garder, par exemple un achat de matériel].
+    > Si ça bloque : [comment me joindre], et en attendant, [ce que vous gardez en vitrine].
 
     **Les points de contrôle.**
 
@@ -62,7 +64,7 @@ essai:
     - nom: DERNIER_ESSAI
       type: textarea
       libelle: Ce qui s'est passé la dernière fois que vous avez confié une tâche
-      exemple: "La vitrine, confiée à Camille en septembre. Je l'ai refaite le lendemain sans rien lui dire : ce n'était pas ce que j'avais en tête."
+      exemple: "La vitrine, confiée à Camille en septembre, en lui disant seulement de s'en occuper. Je l'ai refaite le lendemain sans rien lui dire : ce n'était pas ce que j'avais en tête."
 ---
 
 # Déléguer une tâche sans tout refaire derrière

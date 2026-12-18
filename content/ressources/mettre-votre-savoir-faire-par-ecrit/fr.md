@@ -13,7 +13,7 @@ exemple:
   avant: |-
     Boulangerie à Rennes, mon mari est au fournil et je tiens la boutique. Le dimanche, je voudrais que Léa, mon apprentie vendeuse, ouvre seule. Ce que je fais : je désactive l'alarme, j'allume les lumières et la vitrine réfrigérée, je relève la température de la vitrine sur la feuille, je mets le fond de caisse, je remplis les étagères avec le pain sorti du fournil, je pose les étiquettes de prix et j'ouvre à 7 h. Ce qui rate souvent : des étiquettes oubliées, et la caisse qui ne démarre pas. Si ça coince, elle peut appeler mon mari au fournil, ou moi sur mon portable.
   apres: |-
-    **Le résultat attendu.** À 7 h, la porte est ouverte, chaque produit a son étiquette de prix, la caisse fonctionne et la température de la vitrine est notée.
+    **Le résultat attendu.** À 7 h, la porte est ouverte, chaque produit a son étiquette de prix, la caisse fonctionne, et la température de la vitrine est notée et dans les limites.
 
     **Avant de commencer.**
 
@@ -36,6 +36,7 @@ exemple:
     |---|---|---|
     | Une étiquette manque | Un produit sans prix | Refaites le tour des étagères avant d'ouvrir |
     | La caisse ne démarre pas | [ce qu'affiche l'écran] | [votre geste habituel], puis appelez le fournil |
+    | La vitrine n'est pas à la bonne température | Le relevé sort des limites | [votre consigne d'hygiène, à faire valider par vous], et appelez le fournil avant d'ouvrir |
 
     **Qui appeler.** D'abord [prénom de votre mari], au fournil. Sinon, vous, au [numéro].
 
@@ -120,6 +121,8 @@ Quelques exemples par métier :
 Certaines étapes touchent à la sécurité ou aux règles du métier : hygiène des aliments, électricité, gaz, travail en hauteur, produits dangereux, argent. Pour celles-là, la fiche reprend seulement ce que la personne a décrit.
 
 Si une consigne manque, vous ne la complétez pas. Vous l'écrivez entre crochets avec « à faire valider par vous », et vous nommez le document qui fait foi : les consignes d'hygiène de l'entreprise, la notice du fabricant, la fiche de sécurité d'un produit. À défaut, l'organisme du métier : chambre de métiers, fédération, ordre professionnel.
+
+Tout contrôle de sécurité ou d'hygiène a sa ligne dans « Si ça coince » : ce que la personne fait s'il échoue, entre crochets si le dirigeant ne l'a pas dit, et qui elle appelle avant de continuer.
 
 Les codes et les mots de passe ne s'écrivent jamais sur la fiche. Elle dit seulement qu'ils se donnent de vive voix.
 

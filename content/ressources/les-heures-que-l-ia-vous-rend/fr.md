@@ -13,6 +13,11 @@ exemple:
   avant: |-
     Plombier à Rennes, à mon compte avec un salarié. Je travaille pour des particuliers et pour deux syndics. Le soir, je fais mes devis : six par semaine, une heure chacun. Je réponds aux demandes des clients par email et par SMS, environ une heure par jour du lundi au vendredi. Pour les syndics, j'écris quatre comptes rendus d'intervention par semaine, une demi-heure chacun. Le vendredi, je passe deux heures à relancer les factures impayées, et une heure à commander les fournitures. J'ai un logiciel de devis et factures. Je n'ai jamais utilisé d'assistant d'IA. Je ne veux pas lâcher le téléphone avec mes clients.
   apres: |-
+    **Vos hypothèses.**
+
+    - Vous prenez des notes pendant vos visites et vos interventions, même brèves.
+    - Après l'IA, la moitié du temps reste à vous pour relire, corriger et décider. C'est une estimation prudente, pas une mesure.
+
     **Votre semaine en chiffres.** Vous passez environ 16 heures par semaine sur cinq tâches : devis 6 h, demandes des clients 5 h, comptes rendus 2 h, relances 2 h, commandes 1 h. Les devis, les comptes rendus et les relances suivent toujours la même forme.
 
     **Les trois tâches à confier en premier.**
@@ -30,6 +35,8 @@ exemple:
     **La consigne pour vos devis**, à coller telle quelle.
 
     > Je suis plombier à mon compte et je travaille pour des particuliers. Voici mes notes prises pendant une visite. Rédigez la description des travaux à copier dans mon devis : d'abord une phrase qui dit ce que le client aura à la fin, puis la liste des postes dans l'ordre du chantier, avec des mots qu'un particulier comprend. N'écrivez aucun prix. N'inventez aucune quantité ni aucun matériel : si une information manque, écrivez-la entre crochets. Mes notes : [collez vos notes, sans le nom ni l'adresse du client]
+
+    Avant d'envoyer, relisez chaque poste et vérifiez qu'aucun matériel n'a été ajouté.
 essai:
   champs:
     - nom: ACTIVITE
