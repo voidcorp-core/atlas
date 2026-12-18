@@ -2,6 +2,13 @@
 
 Toutes les modifications notables de ce projet seront documentées dans ce fichier.
 
+## [3.3.0](https://github.com/voidcorp-core/atlas/compare/v3.2.0...v3.3.0) (2026-12-18)
+
+
+### Ajouté
+
+* **ressources:** lot 1, six ressources pour trouver des clients et vendre plus ([#51](https://github.com/voidcorp-core/atlas/issues/51)) ([fd7963b](https://github.com/voidcorp-core/atlas/commit/fd7963bdddbeb3e53ae2afa44cbca62673407eec))
+
 ## [3.2.0](https://github.com/voidcorp-core/atlas/compare/v3.1.0...v3.2.0) (2026-12-17)
 
 
