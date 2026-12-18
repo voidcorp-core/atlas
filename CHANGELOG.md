@@ -2,6 +2,13 @@
 
 Toutes les modifications notables de ce projet seront documentées dans ce fichier.
 
+## [3.7.0](https://github.com/voidcorp-core/atlas/compare/v3.6.0...v3.7.0) (2026-12-18)
+
+
+### Ajouté
+
+* **evaluation:** une évaluation plus experte, qui montre ce qui manque ([#59](https://github.com/voidcorp-core/atlas/issues/59)) ([1971fe5](https://github.com/voidcorp-core/atlas/commit/1971fe5401df0575fa4bad03b03af19814ddc818))
+
 ## [3.6.0](https://github.com/voidcorp-core/atlas/compare/v3.5.0...v3.6.0) (2026-12-18)
 
 
