@@ -1,0 +1,269 @@
+{
+  "titre": "Évaluer votre niveau en IA",
+  "accroche": "Quelques questions sur ce que vous faites déjà avec l'IA, et les trois ressources par lesquelles commencer.",
+  "intro": "C'est court, et chaque question porte sur ce que vous faites déjà, pas sur ce que vous savez. Rien n'est envoyé ni conservé pendant vos réponses, et le résultat décrit un point de départ, pas une note.",
+  "questions": [
+    {
+      "id": "frequence",
+      "libelle": "À quelle fréquence utilisez-vous un assistant d'IA (ChatGPT, Claude, Gemini, Copilot...) pour votre travail ?",
+      "options": [
+        {
+          "id": "jamais",
+          "libelle": "Jamais ou presque",
+          "points": 0
+        },
+        {
+          "id": "par-mois",
+          "libelle": "Quelques fois par mois",
+          "points": 1
+        },
+        {
+          "id": "par-semaine",
+          "libelle": "Chaque semaine",
+          "points": 2
+        },
+        {
+          "id": "chaque-jour",
+          "libelle": "Chaque jour",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "tache-confiee",
+      "libelle": "Quelle est la tâche la plus utile que vous lui avez déjà confiée ?",
+      "options": [
+        {
+          "id": "aucune",
+          "libelle": "Aucune pour l'instant",
+          "points": 0
+        },
+        {
+          "id": "question-ponctuelle",
+          "libelle": "Une question ponctuelle, comme à un moteur de recherche",
+          "points": 1
+        },
+        {
+          "id": "ecrire-un-texte",
+          "libelle": "Écrire ou reformuler un texte (email, annonce, devis)",
+          "points": 2
+        },
+        {
+          "id": "travail-complet",
+          "libelle": "Préparer un travail complet que vous reprenez ensuite (offre, plan, analyse)",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "premiere-reponse",
+      "libelle": "Quand sa première réponse ne vous convient pas, que faites-vous ?",
+      "options": [
+        {
+          "id": "pas-essaye",
+          "libelle": "Je n'ai pas encore essayé",
+          "points": 0
+        },
+        {
+          "id": "reecrire",
+          "libelle": "Je réécris moi-même, ou je laisse de côté",
+          "points": 1
+        },
+        {
+          "id": "reformuler",
+          "libelle": "Je repose la question autrement",
+          "points": 2
+        },
+        {
+          "id": "corriger",
+          "libelle": "Je lui explique ce qui ne va pas et je lui demande de corriger",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "contexte",
+      "libelle": "Avant de lui demander quelque chose, lui décrivez-vous votre entreprise (clients, prix, ton) ?",
+      "options": [
+        {
+          "id": "non",
+          "libelle": "Non",
+          "points": 0
+        },
+        {
+          "id": "quelques-mots",
+          "libelle": "Parfois, en quelques mots",
+          "points": 1
+        },
+        {
+          "id": "en-detail",
+          "libelle": "Souvent, en détail",
+          "points": 2
+        },
+        {
+          "id": "texte-pret",
+          "libelle": "J'ai un texte de présentation prêt, ou des réglages enregistrés dans l'assistant, que je réutilise",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "demandes-reutilisees",
+      "libelle": "Avez-vous des demandes que vous réutilisez ?",
+      "options": [
+        {
+          "id": "non",
+          "libelle": "Non",
+          "points": 0
+        },
+        {
+          "id": "en-tete",
+          "libelle": "J'en ai en tête",
+          "points": 1
+        },
+        {
+          "id": "notees",
+          "libelle": "J'en ai quelques-unes notées quelque part",
+          "points": 2
+        },
+        {
+          "id": "rangees",
+          "libelle": "Oui, rangées, et je m'en sers chaque semaine",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "relecture",
+      "libelle": "Avant d'envoyer à un client un texte écrit avec l'IA, que faites-vous ?",
+      "options": [
+        {
+          "id": "pas-d-envoi",
+          "libelle": "Je n'en envoie pas pour l'instant",
+          "points": 0
+        },
+        {
+          "id": "tel-quel",
+          "libelle": "Je l'envoie presque tel quel",
+          "points": 1
+        },
+        {
+          "id": "ton",
+          "libelle": "Je le relis et j'ajuste le ton",
+          "points": 2
+        },
+        {
+          "id": "faits",
+          "libelle": "Je vérifie chaque fait, chaque chiffre et chaque nom",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "temps-gagne",
+      "libelle": "Combien de temps l'IA vous fait-elle gagner chaque semaine, à votre avis ?",
+      "options": [
+        {
+          "id": "aucun",
+          "libelle": "Aucun pour l'instant",
+          "points": 0
+        },
+        {
+          "id": "moins-d-une-heure",
+          "libelle": "Moins d'une heure",
+          "points": 1
+        },
+        {
+          "id": "une-a-trois-heures",
+          "libelle": "Entre une et trois heures",
+          "points": 2
+        },
+        {
+          "id": "plus-de-trois-heures",
+          "libelle": "Plus de trois heures",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "automatisation",
+      "libelle": "Avez-vous déjà automatisé une tâche répétitive avec l'IA, ou relié l'IA à un autre outil (agenda, messagerie, tableur) ?",
+      "options": [
+        {
+          "id": "non",
+          "libelle": "Non, pas pour l'instant",
+          "points": 0
+        },
+        {
+          "id": "y-pense",
+          "libelle": "Non, mais j'y pense",
+          "points": 1
+        },
+        {
+          "id": "une-fois",
+          "libelle": "Une fois, pour essayer",
+          "points": 2
+        },
+        {
+          "id": "en-place",
+          "libelle": "Oui, une tâche tourne sans que je m'en occupe",
+          "points": 3
+        }
+      ]
+    }
+  ],
+  "niveaux": [
+    {
+      "id": "decouverte",
+      "nom": "Vous découvrez",
+      "texte": "L'IA n'a pas encore vraiment trouvé sa place dans votre semaine. Le plus utile maintenant, c'est de la voir travailler sur votre propre entreprise. Ces trois ressources montrent ce qu'elle peut préparer pour vous, puis vous donnent la phrase qui présente votre offre et le message pour vos anciens clients.",
+      "min": 0,
+      "max": 5,
+      "ressources": [
+        "les-heures-que-l-ia-vous-rend",
+        "votre-offre-en-une-phrase",
+        "reactiver-vos-anciens-clients"
+      ],
+      "module": null
+    },
+    {
+      "id": "occasionnel",
+      "nom": "Vous l'utilisez de temps en temps",
+      "texte": "Vous vous servez déjà de l'IA, surtout pour des questions ou des textes courts. Le plus utile maintenant, c'est de lui confier des sujets qui pèsent sur vos ventes, en lui décrivant bien votre entreprise. Ces trois ressources partent de vos clients, de vos devis et de vos prix, là où une réponse précise compte le plus.",
+      "min": 6,
+      "max": 11,
+      "ressources": [
+        "votre-client-ideal",
+        "des-devis-qui-signent",
+        "fixer-vos-prix"
+      ],
+      "module": null
+    },
+    {
+      "id": "hebdomadaire",
+      "nom": "Vous l'utilisez chaque semaine",
+      "texte": "L'IA fait partie de votre semaine, et vous savez la reprendre quand sa réponse ne convient pas. Le plus utile maintenant, c'est d'écrire ce que vous êtes seul à savoir faire, pour le confier à l'IA ou à quelqu'un d'autre. Ces trois ressources vous aident à le mettre par écrit, à déléguer sans tout refaire, puis à suivre les bons chiffres chaque semaine.",
+      "min": 12,
+      "max": 18,
+      "ressources": [
+        "mettre-votre-savoir-faire-par-ecrit",
+        "deleguer-sans-tout-refaire",
+        "les-chiffres-a-suivre-chaque-semaine"
+      ],
+      "module": null
+    },
+    {
+      "id": "organise",
+      "nom": "Vous l'avez organisée",
+      "texte": "Vous avez des demandes prêtes, vous vérifiez ce que l'IA produit, et certaines tâches tournent déjà sans vous. Le plus utile maintenant, c'est de l'utiliser pour regarder devant vous, pas seulement pour aller plus vite. Ces trois ressources portent sur votre trésorerie des trois prochains mois, votre plan d'action et vos prochains rendez-vous de vente.",
+      "min": 19,
+      "max": 24,
+      "ressources": [
+        "voir-venir-votre-tresorerie",
+        "votre-plan-d-action-a-90-jours",
+        "preparer-un-rendez-vous-de-vente"
+      ],
+      "module": null
+    }
+  ]
+}

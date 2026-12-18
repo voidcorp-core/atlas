@@ -25,11 +25,19 @@ raw.githubusercontent.com les sert directement au site. Ne jamais les éditer.
 content/prompts/<id>/{meta.json,fr.md,en.md}
 content/guides/<slug>/{meta.json,fr.md,en.md}
 content/ressources/<id>/{meta.json,fr.md}
+content/evaluation/{meta.json,fr.md}
 content/tools/<id>.json
 ```
 
 Les ressources sont en français seul : la parité FR/EN ne s'applique pas à elles.
 Leur corps devient un `SKILL.md` installable, sans aucun jeton `{{…}}`.
+
+L'évaluation du niveau en IA, unique, est en français seul et sans appel au
+modèle : le site additionne les points des options choisies et affiche le niveau
+dont les bornes incluses contiennent la somme, avec ses trois ressources. Son
+`fr.md` n'a que du frontmatter, indexé par les identifiants de `meta.json`. La
+validation refuse tout score sans niveau ou dans deux, et toute ressource absente
+du catalogue publié. Artefact : `evaluation.fr.json`.
 
 Le partage est délibéré : `meta.json` porte ce qui est structurel et n'existe
 qu'une fois (catégorie, difficulté, labels, variables) ; les `.md` portent ce qui

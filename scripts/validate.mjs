@@ -8,7 +8,15 @@
  */
 import { z } from 'zod'
 
-import { LOCALES, loadCartographies, loadGuides, loadPrompts, loadRessources, loadTools } from './load.mjs'
+import {
+  LOCALES,
+  loadCartographies,
+  loadEvaluation,
+  loadGuides,
+  loadPrompts,
+  loadRessources,
+  loadTools,
+} from './load.mjs'
 import {
   CARTOGRAPHIE_ROLES,
   CATEGORIES,
@@ -343,6 +351,162 @@ for (const { meta, document, directory } of ressources) {
   if (emoji) fail(where, `emoji interdit : ${emoji[0]}`)
 }
 
+// --- évaluation ----------------------------------------------------------
+// Le site calcule le score par une fonction pure, à partir de cette structure
+// seule : la somme des points des options choisies désigne un niveau. Chaque
+// règle ci-dessous ferme un cas où ce calcul tomberait à côté - un score sans
+// niveau, un score dans deux niveaux, une recommandation vers une page absente.
+const evaluation = loadEvaluation()
+const evaluationWhere = 'évaluation'
+
+const idsUniques = (items) => unique(items.map(({ id }) => id))
+
+const evaluationMetaSchema = z.strictObject({
+  // Bornées pour que l'évaluation reste courte, et assez fournies pour que le
+  // niveau ne repose pas sur deux réponses.
+  questions: z
+    .array(
+      z.strictObject({
+        id: slug,
+        options: z
+          .array(
+            z.strictObject({
+              id: slug,
+              points: z
+                .number()
+                .int('points entiers attendus')
+                .nonnegative('points négatifs interdits'),
+            })
+          )
+          .min(3, 'au moins 3 options par question')
+          .max(5, 'au plus 5 options par question')
+          .refine(idsUniques, 'identifiant d’option en double dans la question'),
+      })
+    )
+    .min(8, 'au moins 8 questions')
+    .max(10, 'au plus 10 questions')
+    .refine(idsUniques, 'identifiant de question en double'),
+  // Dans l'ordre croissant des scores : l'ordre déclaré est celui du contrôle
+  // de couverture ci-dessous, et celui de l'affichage.
+  niveaux: z
+    .array(
+      z
+        .strictObject({
+          id: slug,
+          min: z.number().int().nonnegative(),
+          max: z.number().int().nonnegative(),
+          // L'ordre est l'ordre recommandé : la première est à faire d'abord.
+          ressources: z
+            .array(skillName)
+            .length(3, 'exactement 3 ressources par niveau')
+            .refine(unique, 'ressource en double dans le niveau'),
+          // Clé du futur module de formation, comme pour les ressources. Vide :
+          // le site renvoie vers l'appel de 15 minutes.
+          module: slug.nullable(),
+        })
+        .refine(({ min, max }) => min <= max, 'min doit être inférieur ou égal à max')
+    )
+    .refine(idsUniques, 'identifiant de niveau en double'),
+})
+
+const evaluationTextSchema = z.strictObject({
+  titre: z.string().min(1),
+  accroche: z.string().min(1).max(120),
+  intro: z.string().min(1),
+  // Indexés par les identifiants de meta.json : le texte ne porte aucune
+  // structure, la parité est contrôlée plus bas.
+  questions: z.record(
+    slug,
+    z.strictObject({ libelle: z.string().min(1), options: z.record(slug, z.string().min(1)) })
+  ),
+  niveaux: z.record(slug, z.strictObject({ nom: z.string().min(1), texte: z.string().min(1) })),
+})
+
+/** Signale tout identifiant déclaré sans texte, et tout texte sans identifiant. */
+function parite(where, declares, rediges) {
+  for (const id of declares.filter((id) => !rediges.includes(id))) {
+    fail(where, `« ${id} » déclaré dans meta.json sans texte dans fr.md`)
+  }
+  for (const id of rediges.filter((id) => !declares.includes(id))) {
+    fail(where, `« ${id} » rédigé dans fr.md sans déclaration dans meta.json`)
+  }
+}
+
+{
+  const { meta, document } = evaluation
+  const metaValide = check(evaluationMetaSchema, meta, `${evaluationWhere}/meta.json`)
+  const texteValide = check(evaluationTextSchema, document.data, `${evaluationWhere}/fr.md`)
+
+  if (metaValide) {
+    // Couverture : de 0 au score maximum, chaque score tombe dans exactement un
+    // niveau. Les niveaux sont parcourus dans l'ordre déclaré, chacun devant
+    // commencer juste après la fin du précédent.
+    const scoreMax = meta.questions.reduce(
+      (total, { options }) => total + Math.max(...options.map(({ points }) => points)),
+      0
+    )
+    let attendu = 0
+    for (const { id, min, max } of meta.niveaux) {
+      if (min > attendu) fail(evaluationWhere, `trou : les scores ${attendu} à ${min - 1} n'ont aucun niveau`)
+      if (min < attendu) fail(evaluationWhere, `chevauchement : le niveau « ${id} » commence à ${min}, déjà couvert`)
+      attendu = Math.max(attendu, max + 1)
+    }
+    if (attendu <= scoreMax) {
+      fail(evaluationWhere, `trou : les scores ${attendu} à ${scoreMax} n'ont aucun niveau`)
+    }
+    if (attendu > scoreMax + 1) {
+      fail(evaluationWhere, `les niveaux dépassent le score maximum possible (${scoreMax})`)
+    }
+
+    // Une recommandation pointe une ressource du catalogue publié : un
+    // brouillon n'est pas dans ressources.fr.json, le site n'aurait rien à
+    // afficher.
+    const catalogue = new Map(ressources.map(({ meta: { id, draft } }) => [id, draft === true]))
+    for (const niveau of meta.niveaux) {
+      for (const id of niveau.ressources) {
+        if (!catalogue.has(id)) fail(evaluationWhere, `niveau « ${niveau.id} » : ressource inconnue « ${id} »`)
+        else if (catalogue.get(id)) {
+          fail(evaluationWhere, `niveau « ${niveau.id} » : ressource en brouillon « ${id} »`)
+        }
+      }
+    }
+  }
+
+  if (metaValide && texteValide) {
+    const texte = document.data
+    parite(
+      `${evaluationWhere} questions`,
+      meta.questions.map(({ id }) => id),
+      Object.keys(texte.questions)
+    )
+    for (const question of meta.questions) {
+      const redigee = texte.questions[question.id]
+      if (redigee === undefined) continue
+      parite(
+        `${evaluationWhere} question ${question.id}, options`,
+        question.options.map(({ id }) => id),
+        Object.keys(redigee.options)
+      )
+    }
+    parite(
+      `${evaluationWhere} niveaux`,
+      meta.niveaux.map(({ id }) => id),
+      Object.keys(texte.niveaux)
+    )
+  }
+
+  // Le texte est affiché tel quel par le site, sans formulaire : un jeton y
+  // resterait littéral.
+  if (`${JSON.stringify(document.data)}\n${document.body}`.includes('{{')) {
+    fail(`${evaluationWhere}/fr.md`, 'jeton {{…}} interdit dans le texte de l’évaluation')
+  }
+  // Tout le texte vit dans le frontmatter : un corps serait ignoré en silence.
+  if (document.body.length > 0) fail(`${evaluationWhere}/fr.md`, 'corps inattendu après le frontmatter')
+
+  const emoji = EMOJI.exec(`${JSON.stringify(meta)}\n${JSON.stringify(document.data)}\n${document.body}`)
+  if (emoji) fail(evaluationWhere, `emoji interdit : ${emoji[0]}`)
+}
+
 // --- outils --------------------------------------------------------------
 const seenTools = new Set()
 for (const tool of loadTools()) {
@@ -360,5 +524,5 @@ if (problems.length > 0) {
 }
 
 console.log(
-  `registre valide : ${prompts.length} prompts, ${cartographies.length} cartographies, ${guides.length} guides, ${ressources.length} ressources, ${seenTools.size} outils`
+  `registre valide : ${prompts.length} prompts, ${cartographies.length} cartographies, ${guides.length} guides, ${ressources.length} ressources, une évaluation de ${evaluation.meta.questions.length} questions, ${seenTools.size} outils`
 )

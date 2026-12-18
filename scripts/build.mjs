@@ -13,6 +13,7 @@ import {
   LOCALES,
   ROOT,
   loadCartographies,
+  loadEvaluation,
   loadGuides,
   loadPrompts,
   loadRessources,
@@ -156,6 +157,35 @@ write(
   Object.entries(METIERS).map(([id, libelle]) => ({ id, libelle }))
 )
 
+// L'évaluation du niveau en IA : structure et texte fusionnés, dans l'ordre de
+// meta.json. Le site n'a qu'à additionner les points des options choisies et
+// prendre le niveau dont les bornes, incluses, contiennent la somme.
+const evaluation = loadEvaluation()
+const texte = evaluation.document.data
+write('evaluation.fr.json', {
+  titre: texte.titre,
+  accroche: texte.accroche,
+  intro: texte.intro,
+  questions: evaluation.meta.questions.map(({ id, options }) => ({
+    id,
+    libelle: texte.questions[id].libelle,
+    options: options.map((option) => ({
+      id: option.id,
+      libelle: texte.questions[id].options[option.id],
+      points: option.points,
+    })),
+  })),
+  niveaux: evaluation.meta.niveaux.map((niveau) => ({
+    id: niveau.id,
+    nom: texte.niveaux[niveau.id].nom,
+    texte: texte.niveaux[niveau.id].texte,
+    min: niveau.min,
+    max: niveau.max,
+    ressources: niveau.ressources,
+    module: niveau.module,
+  })),
+})
+
 console.log(`prompts : ${prompts.length}`)
 console.log(`cartographies : ${cartographies.length}`)
 console.log(`guides  : ${guides.length}`)
@@ -163,4 +193,5 @@ console.log(`outils  : ${tools.length}`)
 console.log(`ressources : ${ressources.length}`)
 console.log(`leviers : ${Object.keys(LEVIERS).length}`)
 console.log(`metiers : ${Object.keys(METIERS).length}`)
-console.log(`artefacts : ${LOCALES.length * 5 + 3} fichiers`)
+console.log(`evaluation : ${evaluation.meta.questions.length} questions`)
+console.log(`artefacts : ${LOCALES.length * 5 + 4} fichiers`)

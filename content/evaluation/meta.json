@@ -1,0 +1,218 @@
+{
+  "questions": [
+    {
+      "id": "frequence",
+      "options": [
+        {
+          "id": "jamais",
+          "points": 0
+        },
+        {
+          "id": "par-mois",
+          "points": 1
+        },
+        {
+          "id": "par-semaine",
+          "points": 2
+        },
+        {
+          "id": "chaque-jour",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "tache-confiee",
+      "options": [
+        {
+          "id": "aucune",
+          "points": 0
+        },
+        {
+          "id": "question-ponctuelle",
+          "points": 1
+        },
+        {
+          "id": "ecrire-un-texte",
+          "points": 2
+        },
+        {
+          "id": "travail-complet",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "premiere-reponse",
+      "options": [
+        {
+          "id": "pas-essaye",
+          "points": 0
+        },
+        {
+          "id": "reecrire",
+          "points": 1
+        },
+        {
+          "id": "reformuler",
+          "points": 2
+        },
+        {
+          "id": "corriger",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "contexte",
+      "options": [
+        {
+          "id": "non",
+          "points": 0
+        },
+        {
+          "id": "quelques-mots",
+          "points": 1
+        },
+        {
+          "id": "en-detail",
+          "points": 2
+        },
+        {
+          "id": "texte-pret",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "demandes-reutilisees",
+      "options": [
+        {
+          "id": "non",
+          "points": 0
+        },
+        {
+          "id": "en-tete",
+          "points": 1
+        },
+        {
+          "id": "notees",
+          "points": 2
+        },
+        {
+          "id": "rangees",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "relecture",
+      "options": [
+        {
+          "id": "pas-d-envoi",
+          "points": 0
+        },
+        {
+          "id": "tel-quel",
+          "points": 1
+        },
+        {
+          "id": "ton",
+          "points": 2
+        },
+        {
+          "id": "faits",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "temps-gagne",
+      "options": [
+        {
+          "id": "aucun",
+          "points": 0
+        },
+        {
+          "id": "moins-d-une-heure",
+          "points": 1
+        },
+        {
+          "id": "une-a-trois-heures",
+          "points": 2
+        },
+        {
+          "id": "plus-de-trois-heures",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "automatisation",
+      "options": [
+        {
+          "id": "non",
+          "points": 0
+        },
+        {
+          "id": "y-pense",
+          "points": 1
+        },
+        {
+          "id": "une-fois",
+          "points": 2
+        },
+        {
+          "id": "en-place",
+          "points": 3
+        }
+      ]
+    }
+  ],
+  "niveaux": [
+    {
+      "id": "decouverte",
+      "min": 0,
+      "max": 5,
+      "ressources": [
+        "les-heures-que-l-ia-vous-rend",
+        "votre-offre-en-une-phrase",
+        "reactiver-vos-anciens-clients"
+      ],
+      "module": null
+    },
+    {
+      "id": "occasionnel",
+      "min": 6,
+      "max": 11,
+      "ressources": [
+        "votre-client-ideal",
+        "des-devis-qui-signent",
+        "fixer-vos-prix"
+      ],
+      "module": null
+    },
+    {
+      "id": "hebdomadaire",
+      "min": 12,
+      "max": 18,
+      "ressources": [
+        "mettre-votre-savoir-faire-par-ecrit",
+        "deleguer-sans-tout-refaire",
+        "les-chiffres-a-suivre-chaque-semaine"
+      ],
+      "module": null
+    },
+    {
+      "id": "organise",
+      "min": 19,
+      "max": 24,
+      "ressources": [
+        "voir-venir-votre-tresorerie",
+        "votre-plan-d-action-a-90-jours",
+        "preparer-un-rendez-vous-de-vente"
+      ],
+      "module": null
+    }
+  ]
+}
