@@ -1,148 +1,148 @@
 {
   "questions": [
     {
-      "id": "frequence",
-      "options": [
-        {
-          "id": "jamais",
-          "points": 0
-        },
-        {
-          "id": "par-mois",
-          "points": 1
-        },
-        {
-          "id": "par-semaine",
-          "points": 2
-        },
-        {
-          "id": "chaque-jour",
-          "points": 3
-        }
-      ]
-    },
-    {
-      "id": "tache-confiee",
-      "options": [
-        {
-          "id": "aucune",
-          "points": 0
-        },
-        {
-          "id": "question-ponctuelle",
-          "points": 1
-        },
-        {
-          "id": "ecrire-un-texte",
-          "points": 2
-        },
-        {
-          "id": "travail-complet",
-          "points": 3
-        }
-      ]
-    },
-    {
-      "id": "premiere-reponse",
-      "options": [
-        {
-          "id": "pas-essaye",
-          "points": 0
-        },
-        {
-          "id": "reecrire",
-          "points": 1
-        },
-        {
-          "id": "reformuler",
-          "points": 2
-        },
-        {
-          "id": "corriger",
-          "points": 3
-        }
-      ]
-    },
-    {
       "id": "contexte",
       "options": [
         {
-          "id": "non",
-          "points": 0
+          "id": "projets",
+          "points": 3
         },
         {
-          "id": "quelques-mots",
-          "points": 1
-        },
-        {
-          "id": "en-detail",
+          "id": "instructions",
           "points": 2
         },
         {
-          "id": "texte-pret",
+          "id": "texte-colle",
+          "points": 1
+        },
+        {
+          "id": "reexplique",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "consigne",
+      "options": [
+        {
+          "id": "une-phrase",
+          "points": 0
+        },
+        {
+          "id": "precisions",
+          "points": 1
+        },
+        {
+          "id": "cadre",
+          "points": 2
+        },
+        {
+          "id": "cadre-complet",
           "points": 3
         }
       ]
     },
     {
-      "id": "demandes-reutilisees",
+      "id": "donnees",
       "options": [
         {
-          "id": "non",
-          "points": 0
-        },
-        {
-          "id": "en-tete",
+          "id": "au-feeling",
           "points": 1
         },
         {
-          "id": "notees",
+          "id": "regle",
           "points": 2
         },
         {
-          "id": "rangees",
+          "id": "regle-et-reglages",
+          "points": 3
+        },
+        {
+          "id": "pas-de-regle",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "fiabilite",
+      "options": [
+        {
+          "id": "methode",
+          "points": 3
+        },
+        {
+          "id": "verifie",
+          "points": 2
+        },
+        {
+          "id": "sonne-faux",
+          "points": 1
+        },
+        {
+          "id": "air-sure",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "mode",
+      "options": [
+        {
+          "id": "toujours-pareil",
+          "points": 0
+        },
+        {
+          "id": "essaye",
+          "points": 1
+        },
+        {
+          "id": "active",
+          "points": 2
+        },
+        {
+          "id": "choisit",
           "points": 3
         }
       ]
     },
     {
-      "id": "relecture",
+      "id": "fichiers",
       "options": [
         {
-          "id": "pas-encore",
-          "points": 0
-        },
-        {
-          "id": "presque-tel-quel",
+          "id": "copier-coller",
           "points": 1
         },
         {
-          "id": "ton",
+          "id": "analyse",
           "points": 2
         },
         {
-          "id": "faits",
+          "id": "fichiers-finis",
           "points": 3
+        },
+        {
+          "id": "jamais",
+          "points": 0
         }
       ]
     },
     {
-      "id": "temps-gagne",
+      "id": "connecteurs",
       "options": [
         {
-          "id": "aucun",
+          "id": "copier-coller",
           "points": 0
         },
         {
-          "id": "moins-d-une-heure",
+          "id": "regarde",
           "points": 1
         },
         {
-          "id": "une-a-trois-heures",
+          "id": "un-outil",
           "points": 2
         },
         {
-          "id": "plus-de-trois-heures",
+          "id": "plusieurs",
           "points": 3
         }
       ]
@@ -151,19 +151,61 @@
       "id": "automatisation",
       "options": [
         {
-          "id": "non",
-          "points": 0
-        },
-        {
-          "id": "essaye",
-          "points": 1
+          "id": "plusieurs",
+          "points": 3
         },
         {
           "id": "une-fois",
           "points": 2
         },
         {
-          "id": "en-place",
+          "id": "regarde",
+          "points": 1
+        },
+        {
+          "id": "a-la-main",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "reutilisation",
+      "options": [
+        {
+          "id": "fichier",
+          "points": 1
+        },
+        {
+          "id": "enregistrees",
+          "points": 2
+        },
+        {
+          "id": "competences",
+          "points": 3
+        },
+        {
+          "id": "historique",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "mesure",
+      "options": [
+        {
+          "id": "non",
+          "points": 0
+        },
+        {
+          "id": "pas-s-en-passer",
+          "points": 1
+        },
+        {
+          "id": "taches",
+          "points": 2
+        },
+        {
+          "id": "estime",
           "points": 3
         }
       ]
@@ -171,9 +213,9 @@
   ],
   "niveaux": [
     {
-      "id": "premiers-usages",
+      "id": "niveau-a",
       "min": 0,
-      "max": 5,
+      "max": 7,
       "ressources": [
         "les-heures-que-l-ia-vous-rend",
         "votre-offre-en-une-phrase",
@@ -182,9 +224,9 @@
       "module": null
     },
     {
-      "id": "quelques-usages",
-      "min": 6,
-      "max": 11,
+      "id": "niveau-b",
+      "min": 8,
+      "max": 15,
       "ressources": [
         "votre-client-ideal",
         "des-devis-qui-signent",
@@ -193,9 +235,9 @@
       "module": null
     },
     {
-      "id": "usages-installes",
-      "min": 12,
-      "max": 18,
+      "id": "niveau-c",
+      "min": 16,
+      "max": 23,
       "ressources": [
         "mettre-votre-savoir-faire-par-ecrit",
         "deleguer-sans-tout-refaire",
@@ -204,9 +246,9 @@
       "module": null
     },
     {
-      "id": "usages-organises",
-      "min": 19,
-      "max": 24,
+      "id": "niveau-d",
+      "min": 24,
+      "max": 30,
       "ressources": [
         "voir-venir-votre-tresorerie",
         "votre-plan-d-action-a-90-jours",

@@ -64,16 +64,23 @@ function ajouterQuestion(evaluation, id) {
   })
   evaluation.front.questions[id] = {
     libelle: `Une question ${id} ?`,
+    ecart: `Ce que la pratique ${id} rend possible.`,
     options: { a: 'Réponse A', b: 'Réponse B', c: 'Réponse C' },
   }
   recaler(evaluation)
 }
 
-/** Retire une question, structure et texte. */
+/**
+ * Retire une question, structure et texte. Ses points passent à la meilleure
+ * option de la première question : le score maximum ne bouge pas, et les
+ * niveaux publiés restent valides quel que soit le nombre de questions retirées.
+ */
 function retirerQuestion(evaluation) {
-  const { id } = evaluation.meta.questions.pop()
+  const { id, options } = evaluation.meta.questions.pop()
   delete evaluation.front.questions[id]
-  recaler(evaluation)
+  const premiere = evaluation.meta.questions[0].options
+  const meilleure = premiere.reduce((haut, option) => (option.points > haut.points ? option : haut))
+  meilleure.points += Math.max(...options.map(({ points }) => points))
 }
 
 test('publie l’évaluation, structure et texte fusionnés dans l’ordre de meta.json', (t) => {
@@ -91,6 +98,7 @@ test('publie l’évaluation, structure et texte fusionnés dans l’ordre de me
     questions: meta.questions.map(({ id, options }) => ({
       id,
       libelle: front.questions[id].libelle,
+      ecart: front.questions[id].ecart,
       options: options.map((option) => ({
         id: option.id,
         libelle: front.questions[id].options[option.id],
@@ -142,8 +150,10 @@ test('recommande dans chaque niveau trois ressources du catalogue publié', (t) 
 test('accepte les bornes hautes : dix questions, cinq options', (t) => {
   const directory = fixture(t)
   const evaluation = evaluationPubliee()
-  ajouterQuestion(evaluation, 'question-9')
-  ajouterQuestion(evaluation, 'question-10')
+  // Complète jusqu'à dix questions, quel que soit le nombre publié.
+  while (evaluation.meta.questions.length < 10) {
+    ajouterQuestion(evaluation, `question-${evaluation.meta.questions.length + 1}`)
+  }
   evaluation.meta.questions[0].options.push({ id: 'autre', points: 0 })
   evaluation.front.questions[evaluation.meta.questions[0].id].options.autre = 'Autre chose'
   ecrire(directory, evaluation)
@@ -152,21 +162,40 @@ test('accepte les bornes hautes : dix questions, cinq options', (t) => {
   assert.equal(validation.status, 0, validation.stderr)
 })
 
+test('accepte des options dans n’importe quel ordre de points', (t) => {
+  // L'ordre de meta.json est l'ordre d'affichage : il est libre, pour que la
+  // meilleure réponse ne soit pas toujours la dernière.
+  const directory = fixture(t)
+  const evaluation = evaluationPubliee()
+  for (const question of evaluation.meta.questions) question.options.reverse()
+  evaluation.meta.questions[0].options.push(evaluation.meta.questions[0].options.shift())
+  ecrire(directory, evaluation)
+
+  const validation = run(directory, 'validate.mjs')
+  assert.equal(validation.status, 0, validation.stderr)
+  assert.equal(run(directory, 'build.mjs').status, 0)
+  const publiee = artefact(directory, 'evaluation.fr.json')
+  assert.deepEqual(
+    publiee.questions.map(({ options }) => options.map(({ id }) => id)),
+    evaluation.meta.questions.map(({ options }) => options.map(({ id }) => id))
+  )
+})
+
 const rejets = [
-  ['un trou entre deux niveaux', /trou : les scores 6 à 6 /, (e) => {
-    e.meta.niveaux[1].min = 7
+  ['un trou entre deux niveaux', /trou : les scores 8 à 8 /, (e) => {
+    e.meta.niveaux[1].min = 9
   }],
   ['un chevauchement entre deux niveaux', /chevauchement/, (e) => {
-    e.meta.niveaux[1].min = 5
+    e.meta.niveaux[1].min = 7
   }],
-  ['des niveaux qui s’arrêtent avant le score maximum', /trou : les scores 24 à 24 /, (e) => {
-    e.meta.niveaux.at(-1).max = 23
+  ['des niveaux qui s’arrêtent avant le score maximum', /trou : les scores 30 à 30 /, (e) => {
+    e.meta.niveaux.at(-1).max = 29
   }],
   ['des niveaux qui dépassent le score maximum', /dépassent le score maximum/, (e) => {
-    e.meta.niveaux.at(-1).max = 25
+    e.meta.niveaux.at(-1).max = 31
   }],
   ['un niveau dont la borne basse dépasse la borne haute', /min doit être inférieur/, (e) => {
-    e.meta.niveaux[0].min = 6
+    e.meta.niveaux[0].min = 8
   }],
   ['une ressource inconnue', /ressource inconnue « fixer-vos-tarifs »/, (e) => {
     e.meta.niveaux[0].ressources[2] = 'fixer-vos-tarifs'
@@ -181,17 +210,22 @@ const rejets = [
     e.meta.niveaux[0].ressources[2] = e.meta.niveaux[0].ressources[0]
   }],
   ['sept questions', /au moins 8 questions/, (e) => {
-    retirerQuestion(e)
+    while (e.meta.questions.length > 7) retirerQuestion(e)
   }],
   ['onze questions', /au plus 10 questions/, (e) => {
-    for (const id of ['question-9', 'question-10', 'question-11']) ajouterQuestion(e, id)
+    while (e.meta.questions.length < 11) ajouterQuestion(e, `question-${e.meta.questions.length + 1}`)
   }],
   ['une question à deux options', /au moins 3 options/, (e) => {
-    // Garde la première et la dernière : le score maximum ne bouge pas.
+    // Garde la meilleure option, où qu'elle soit, et une autre : le score
+    // maximum ne bouge pas.
     const question = e.meta.questions[0]
-    for (const retiree of question.options.splice(1, question.options.length - 2)) {
+    const meilleure = Math.max(...question.options.map(({ points }) => points))
+    const gardee = question.options.findIndex(({ points }) => points === meilleure)
+    const autre = gardee === 0 ? 1 : 0
+    for (const retiree of question.options.filter((_, index) => index !== gardee && index !== autre)) {
       delete e.front.questions[question.id].options[retiree.id]
     }
+    question.options = question.options.filter((_, index) => index === gardee || index === autre)
   }],
   ['une question à six options', /au plus 5 options/, (e) => {
     const question = e.meta.questions[0]
@@ -225,22 +259,38 @@ const rejets = [
     delete e.front.questions.automatisation
   }],
   ['un texte de question sans question', /« inconnue » rédigé dans fr\.md sans déclaration/, (e) => {
-    e.front.questions.inconnue = { libelle: 'Une question qui n’existe pas ?', options: { oui: 'Oui' } }
+    e.front.questions.inconnue = {
+      libelle: 'Une question qui n’existe pas ?',
+      ecart: 'Un écart qui n’existe pas.',
+      options: { oui: 'Oui' },
+    }
   }],
-  ['une option sans texte', /question frequence, options : « jamais » déclaré dans meta\.json sans texte/, (e) => {
-    delete e.front.questions.frequence.options.jamais
+  ['une option sans texte', /question mesure, options : « non » déclaré dans meta\.json sans texte/, (e) => {
+    delete e.front.questions.mesure.options.non
   }],
-  ['un texte d’option sans option', /question frequence, options : « rarement » rédigé dans fr\.md sans déclaration/, (e) => {
-    e.front.questions.frequence.options.rarement = 'Rarement'
+  ['un texte d’option sans option', /question mesure, options : « rarement » rédigé dans fr\.md sans déclaration/, (e) => {
+    e.front.questions.mesure.options.rarement = 'Rarement'
   }],
-  ['un niveau sans texte', /niveaux : « usages-organises » déclaré dans meta\.json sans texte/, (e) => {
-    delete e.front.niveaux['usages-organises']
+  ['une question sans écart', /fr\.md : questions\.contexte\.ecart - /, (e) => {
+    delete e.front.questions.contexte.ecart
+  }],
+  ['un écart vide', /écart vide/, (e) => {
+    e.front.questions.contexte.ecart = ''
+  }],
+  ['un écart de plus de 220 caractères', /écart de plus de 220 caractères/, (e) => {
+    e.front.questions.contexte.ecart = 'Sans cette pratique, vous perdez du temps. '.repeat(6)
+  }],
+  ['un jeton {{…}} dans un écart', /jeton \{\{…\}\} interdit/, (e) => {
+    e.front.questions.contexte.ecart = 'Sans contexte, {{ENTREPRISE}} reste inconnue de l’assistant.'
+  }],
+  ['un niveau sans texte', /niveaux : « niveau-d » déclaré dans meta\.json sans texte/, (e) => {
+    delete e.front.niveaux['niveau-d']
   }],
   ['un texte de niveau sans niveau', /niveaux : « expert » rédigé dans fr\.md sans déclaration/, (e) => {
     e.front.niveaux.expert = { nom: 'Vous êtes expert', texte: 'Un niveau qui n’existe pas.' }
   }],
   ['un jeton {{…}} dans le texte', /jeton \{\{…\}\} interdit/, (e) => {
-    e.front.niveaux['premiers-usages'].texte = `${e.front.niveaux['premiers-usages'].texte} {{PRENOM}}`
+    e.front.niveaux['niveau-a'].texte = `${e.front.niveaux['niveau-a'].texte} {{PRENOM}}`
   }],
   ['un corps après le frontmatter', /corps inattendu/, (e) => {
     e.corps = '\nUn texte qui ne serait jamais publié.\n'

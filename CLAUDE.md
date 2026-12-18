@@ -39,6 +39,14 @@ dont les bornes incluses contiennent la somme, avec ses trois ressources. Son
 validation refuse tout score sans niveau ou dans deux, et toute ressource absente
 du catalogue publié. Artefact : `evaluation.fr.json`.
 
+Chaque question porte un `ecart` obligatoire, de 220 caractères au plus : ce que
+la personne perd sans la pratique, puis ce qu'elle rend possible. Le site
+l'affiche dans « Ce qui vous manque » pour les questions où elle a peu de points.
+L'ordre des options dans `meta.json` est l'ordre d'affichage, et il est libre :
+aucune règle n'impose des points croissants, pour que la meilleure réponse ne
+soit pas toujours la dernière. Un texte de niveau doit rester vrai pour chaque
+score de sa tranche, pire cas compris.
+
 Le partage est délibéré : `meta.json` porte ce qui est structurel et n'existe
 qu'une fois (catégorie, difficulté, labels, variables) ; les `.md` portent ce qui
 est rédigé et existe par langue. Une divergence FR/EN sur la structure est donc
