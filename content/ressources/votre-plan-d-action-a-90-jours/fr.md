@@ -29,28 +29,29 @@ exemple:
 
     **Mois par mois.**
 
-    - Mois 1 : la carte terminée, douze entreprises contactées.
-    - Mois 2 et 3 : chaque lundi, quatre contacts (2 h), devis et relances (1 h), marge (½ h), point (½ h). Total : 4 h.
+    - Mois 1 : la carte terminée, onze entreprises contactées.
+    - Mois 2 : chaque lundi, quatre contacts (2 h), devis et relances (1 h), temps de réserve pour ce qui glisse (½ h), point (½ h). Total : 4 h. Vingt-sept entreprises contactées à la fin du mois.
+    - Mois 3 : la même semaine jusqu'au jour 90. Quarante-sept entreprises contactées au total.
 
     **Le premier mois, semaine par semaine.**
 
     | Semaine | Actions | Temps |
     |---|---|---|
-    | 1 | Écrire les formules, fixer vos prix, commencer la liste, point | 2 h + 1 h + ½ h + ½ h = 4 h |
-    | 2 | Faire relire la carte par [une personne de confiance], finir la liste de douze, écrire le message de contact, marge, point | 1 h + 1 h + 1 h + ½ h + ½ h = 4 h |
-    | 3 | Contacter six entreprises, marge, point | 3 h + ½ h + ½ h = 4 h |
-    | 4 | Contacter les six suivantes, relancer celles de la semaine 3, point | 3 h + ½ h + ½ h = 4 h |
+    | 1 | Écrire les formules et fixer vos prix, commencer la liste, réserve, point | 2 h + 1 h + ½ h + ½ h = 4 h |
+    | 2 | Faire relire la carte par [une personne de confiance], finir la liste, écrire le message de contact, réserve, point | 1 h + 1 h + 1 h + ½ h + ½ h = 4 h |
+    | 3 | Contacter six entreprises, réserve, point | 3 h + ½ h + ½ h = 4 h |
+    | 4 | Contacter cinq entreprises, relancer celles de la semaine 3, réserve, point | 2 h ½ + ½ h + ½ h + ½ h = 4 h |
 
     **Le point de chaque semaine**, le lundi à [heure] : qu'ai-je fait de ce qui était prévu ? Qu'est-ce qui a bloqué ? Quelle action compte le plus la semaine prochaine ? Si la moitié n'est pas faite deux semaines de suite, vous retirez une action.
 
-    **Le point du jour 45**, le lundi de la semaine 7, une heure à la place du point et de la marge. Attendu : la carte finie, vingt entreprises contactées.
+    **Le point du jour 45**, le lundi de la semaine 7, une heure à la place du point et de la réserve. Attendu : la carte finie, dix-neuf entreprises contactées (onze, puis quatre en semaine 5 et quatre en semaine 6).
 
-    - C'est fait et un devis a été demandé : vous continuez.
-    - Entre dix et vingt contacts : la marge rattrape le retard.
-    - Vingt contacts, aucun devis demandé : vous changez une seule chose, le type d'entreprise ou le message.
-    - Moins de dix contacts : vous ramenez l'objectif à une entreprise, ou vous libérez [un autre créneau].
+    - Carte finie, dix-neuf contacts ou plus, au moins un devis demandé : vous continuez.
+    - Carte finie, dix-neuf contacts ou plus, aucun devis demandé : vous changez une seule chose, le type d'entreprise ou le message.
+    - Carte finie, entre treize et dix-huit contacts : la réserve rattrape le retard. Il reste six lundis, soit 6 × ½ h = 3 h, de quoi faire six contacts de plus, pas davantage.
+    - Carte pas finie, ou moins de treize contacts : vous ramenez l'objectif à une entreprise, ou vous libérez [un autre créneau].
 
-    **Le jour 90.** Vous comptez les entreprises qui ont commandé. Trois : atteint. Moins : pas atteint, et le point du jour 45 montre où le plan a décroché.
+    **Le jour 90.** Vous comptez les entreprises qui ont commandé. Trois ou plus : atteint. Moins : pas atteint, et le point du jour 45 montre où le plan a décroché.
 
     **Votre premier pas cette semaine.** Bloquez vos treize lundis matin dans votre agenda, sous le nom « clients entreprises ».
 essai:
@@ -81,7 +82,7 @@ La personne n'est pas une spécialiste de l'organisation et n'a pas l'habitude d
 
 **Si les informations sont déjà fournies**, ne posez aucune question. C'est le cas quand le message dit ce que la personne veut changer, même de façon floue, où elle en est et le temps qu'elle peut y consacrer chaque semaine. Produisez directement le livrable complet, en commençant par la liste courte des hypothèses que vous avez dû faire.
 
-Si le message contient une carte ou un premier pas issus de l'entretien Aligner votre business, traitez-les comme l'objectif, sans rien y ajouter.
+Si le message contient une carte ou un premier pas issus de l'entretien Aligner votre business, partez-en comme de l'objectif, réécrit comme en section 1, sans en reprendre ni en commenter l'analyse.
 
 **Sinon, menez une courte conversation.** Commencez par demander : « Qu'aimeriez-vous avoir changé dans votre entreprise dans trois mois ? Si vous avez fait l'entretien Aligner votre business, collez ici votre carte ou votre premier pas. » Posez ensuite une seule question à la fois, dans cet ordre, en sautant ce que vous savez déjà :
 
@@ -108,7 +109,7 @@ Gardez l'ambition de la personne. Devant une fourchette, visez le bas et dites-l
 
 ### 2. Le temps réel
 
-Le plan tient dans le temps donné, jamais au-delà. Ce temps contient aussi le point de la semaine et une marge pour ce qui glisse. Retirez les semaines que la personne dit pleines.
+Le plan tient dans le temps donné, jamais au-delà. Ce temps contient aussi le point de la semaine et un temps de réserve pour ce qui glisse, chaque semaine. Retirez les semaines que la personne dit pleines.
 
 Estimez la durée de chaque action et notez ces estimations dans les hypothèses. Faites l'addition : les heures disponibles face au total des actions. Si l'objectif ne tient pas, dites-le avec le calcul, et proposez un objectif plus petit, un délai plus long ou plus de temps libéré. Ne comprimez jamais les durées pour faire tenir le plan.
 
@@ -132,7 +133,7 @@ Datez en relatif : semaine 1, mois 2, jour 45. Sans date de départ donnée, une
 
 **Le jour 45** : une heure. Écrivez à l'avance ce qui doit être fait à cette date, en chiffres tirés du plan, puis la décision pour chaque cas :
 
-- **À l'heure** : on continue sans rien ajouter. Un léger retard se rattrape sur la marge.
+- **À l'heure** : on continue sans rien ajouter. Un léger retard se rattrape sur le temps de réserve, jamais au-delà de ce qu'il reste de réserve jusqu'au jour 90 : faites ce calcul.
 - **Les actions sont faites, rien ne bouge** : la méthode ne prend pas. On change une seule chose, la cible ou le message.
 - **Les actions ne sont pas faites** : le temps manque. On réduit l'objectif ou on libère du temps, et on réécrit la phrase. On ne décale jamais la date en silence.
 

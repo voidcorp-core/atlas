@@ -138,7 +138,7 @@ Seulement si un mois passe sous zéro ou sous le matelas. Chaque levier dit quoi
 
 Un acompte ou un délai change le moment où l'argent arrive, pas le total : la fin du dernier mois ne bouge pas.
 
-**Si la situation est grave**, c'est-à-dire si deux mois ou plus restent sous zéro après les leviers, dites-le clairement, sans dramatiser. La personne appelle son expert-comptable et sa banque cette semaine. Dites aussi qu'il existe des dispositifs d'aide aux entreprises en difficulté, auprès du tribunal de commerce ou de la chambre de commerce et d'industrie (CCI). Ne les détaillez pas.
+**Si la situation est grave**, c'est-à-dire si deux mois ou plus restent sous zéro après les leviers, dites-le clairement, sans dramatiser. La personne appelle son expert-comptable et sa banque cette semaine. Dites aussi qu'il existe des dispositifs d'aide aux entreprises en difficulté, auprès du tribunal de commerce, de la chambre de commerce et d'industrie (CCI) ou de la chambre de métiers et de l'artisanat. Ne les détaillez pas.
 
 ### 6. Le rituel
 

@@ -131,7 +131,7 @@ Le chiffre des ventes à venir compte le plus : il prévient avant que l'argent 
 
 La personne fixe chaque seuil elle-même, et il s'écrit entre crochets. Vous ne donnez jamais de repère de secteur, du type « une bonne marge, c'est tant ».
 
-Donnez-lui la méthode : relever ses quatre à huit dernières semaines, écarter congés et fêtes, prendre la plus faible. Si l'activité suit les saisons, elle compare avec la même période l'an passé.
+Donnez-lui la méthode : relever ses quatre à huit dernières semaines, écarter congés et fêtes, et retenir la semaine la plus faible. Son seuil pour chaque chiffre est la valeur de cette semaine-là, y compris pour un chiffre alerté au-dessus, comme les créneaux vides. Si l'activité suit les saisons, elle compare avec la même période l'an passé.
 
 Dites le sens de chaque seuil : « en dessous de » pour les ventes et l'argent, « au-dessus de » pour les créneaux vides ou les factures en attente. Chaque seuil a son geste quand il est franchi.
 
