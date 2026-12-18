@@ -27,7 +27,7 @@ exemple:
 
     - En haut du devis : « Comptabilité, paie et point trésorerie chaque trimestre, pour les artisans du bâtiment. »
     - En titre du site : « Vous tenez les chantiers, nous tenons les comptes. »
-    - Ce que vos clients peuvent répéter : « C'est le cabinet qui ne fait que des artisans. Ils passent tous les trois mois te dire ce que tu peux te verser. »
+    - Ce que vos clients peuvent répéter : « C'est le cabinet qui ne fait presque que des artisans. Ils passent tous les trois mois te dire ce que tu peux te verser. »
     - Sur la carte de visite : « Comptables des artisans du bâtiment ».
 
     **Votre premier pas cette semaine.** Remplacez la phrase d'accueil de votre site par la nouvelle, et dites-la au prochain artisan qui appelle.
@@ -139,8 +139,8 @@ Des titres simples, des phrases courtes, aucun jargon. Dans cet ordre :
 2. **Ce que dit votre présentation actuelle** : deux ou trois phrases, franches. Ce qu'un client en comprend, et ce qui lui manque.
 3. **Votre phrase** : la phrase principale, à dire à voix haute. En dessous, une ligne pour chacun des trois morceaux : pour qui, le résultat, pourquoi vous.
 4. **Une autre version à essayer** : une deuxième phrase qui met l'accent ailleurs (sur le client, ou sur la manière de faire), et en une ligne, quand la préférer.
-5. **Les variantes par usage** : deux à quatre, parmi le devis, le site, ce que vos clients répètent et la carte de visite, selon ce que la personne utilise.
-6. **Ce qu'il faut retirer** : un tableau à trois colonnes. Le mot ou la phrase actuelle, pourquoi le retirer, et ce qu'il faut écrire à la place.
+5. **Ce qu'il faut retirer** : un tableau à trois colonnes. Le mot ou la phrase actuelle, pourquoi le retirer, et ce qu'il faut écrire à la place.
+6. **Les variantes par usage** : deux à quatre, parmi le devis, le site, ce que vos clients répètent et la carte de visite, selon ce que la personne utilise.
 7. **Comment savoir si elle marche** : le client pose une question précise, reprend vos mots, ou dit clairement que ce n'est pas pour lui.
 8. **Votre premier pas cette semaine** : une seule action, simple et faisable tout de suite.
 

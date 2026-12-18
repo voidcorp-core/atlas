@@ -13,7 +13,7 @@ exemple:
   avant: |-
     Garage indépendant à Périgueux, deux mécaniciens et moi. Entretien, freins, pneus, un peu de carrosserie. J'ai 14 avis sur Google, une note de 4,3, dont un avis à 1 étoile d'un client furieux pour un retard de pièce. Je n'y ai jamais répondu. Mes clients sont fidèles, certains viennent depuis des années, mais je ne leur demande jamais rien. Je ne sais pas comment faire sans avoir l'air de mendier.
   apres: |-
-    **Le constat.** Vos clients reviennent, mais ils ne le disent pas en ligne. Un automobiliste qui compare deux garages voit d'abord le nombre d'avis, puis le dernier avis négatif. Chez vous, il voit un avis à 1 étoile resté sans réponse.
+    **Le constat.** Vos clients reviennent, mais ils ne le disent pas en ligne. Un automobiliste qui compare deux garages voit le nombre d'avis et le dernier avis négatif. Chez vous, il voit un avis à 1 étoile resté sans réponse.
 
     **Le bon moment.** À la remise des clés, quand le client retrouve sa voiture prête et une facture conforme au devis.
 
@@ -25,7 +25,7 @@ exemple:
 
     **La réponse à l'avis à 1 étoile.**
 
-    > Bonjour [Nom], vous avez raison : la pièce est arrivée en retard et nous ne vous avons pas prévenu à temps. Désormais, nous appelons chaque client dès qu'une livraison prend du retard. Si vous souhaitez en reparler, je suis au garage du lundi au vendredi. [Votre prénom], gérant.
+    > Bonjour [Nom], vous avez raison : la pièce est arrivée en retard et nous ne vous avons pas prévenu à temps. [Ce qui a changé depuis, seulement si c'est vrai.] Si vous souhaitez en reparler, je suis au garage [vos jours de présence]. [Votre prénom], gérant.
 
     **Votre premier pas cette semaine.** Répondez à l'avis à 1 étoile, puis envoyez le SMS aux cinq derniers clients venus chercher leur voiture.
 essai:
@@ -133,7 +133,7 @@ Elle s'adresse surtout aux futurs clients : ils regardent comment l'entreprise r
 
 1. **Saluer et remercier**, sans ironie.
 2. **Reconnaître le fait précis** quand il est vrai, sans le minimiser.
-3. **Dire ce qui a changé**, seulement si c'est réellement le cas.
+3. **Dire ce qui a changé**, seulement si c'est réellement le cas. Si la personne n'a donné aucun changement, laissez un crochet à compléter, par exemple [ce qui a changé depuis]. N'inventez jamais un engagement.
 4. **Proposer d'en parler hors ligne** : un numéro, un horaire, un nom.
 5. **Signer** avec un prénom et une fonction.
 

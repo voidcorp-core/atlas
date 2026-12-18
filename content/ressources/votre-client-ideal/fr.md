@@ -102,7 +102,7 @@ Le portrait décrit un type de client réel, que la personne a déjà servi. Pas
 Quelques exemples par métier :
 
 - **Une fleuriste** vend surtout des bouquets le samedi. Son meilleur client est le restaurant du quartier qui commande des compositions chaque semaine et paie à la facture.
-- **Un cabinet de kinésithérapie** a peut-être pour meilleurs patients les coureurs d'un club voisin : ils suivent leur traitement jusqu'au bout et en parlent à leurs partenaires d'entraînement.
+- **Un traiteur** fait surtout des buffets de fête le week-end. Son meilleur client est peut-être l'entreprise voisine qui commande des plateaux-repas chaque semaine pour ses réunions.
 - **Une agence immobilière de quartier** a souvent pour meilleur client le propriétaire de plusieurs biens : une vente, puis une location, puis la vente suivante.
 
 ### 3. Les clients à ne plus courir
@@ -114,7 +114,7 @@ Un portrait sert aussi à dire non. Repérez les clients qui coûtent plus qu'il
 Allez là où ce client est déjà, au lieu d'essayer d'être partout. Voici les canaux possibles, du plus proche au plus large.
 
 1. **Les clients actuels.** Un bon client connaît d'autres clients du même genre. Posez une question précise : « Connaissez-vous une autre résidence qui cherche un jardinier ? »
-2. **Les prescripteurs**, c'est-à-dire les personnes qui voient ce client avant vous. Le notaire pour une agence immobilière, l'architecte pour un paysagiste, le club de sport pour un kiné, l'organisatrice de mariages pour une fleuriste.
+2. **Les prescripteurs**, c'est-à-dire les personnes qui voient ce client avant vous. Le notaire pour une agence immobilière, l'architecte pour un paysagiste, la salle de réception pour un traiteur, l'organisatrice de mariages pour une fleuriste.
 3. **Les lieux où il passe** : l'association des commerçants, le club d'entreprises local, un salon professionnel.
 4. **La fiche d'établissement Google**, celle qui apparaît sur la carte quand quelqu'un cherche votre métier dans votre ville. Ses photos et ses services doivent parler à ce client précis.
 5. **Le contact direct, ciblé** : vingt cibles nommées, contactées par une visite, un courrier ou un appel. Cela convient aux entreprises, aux commerces et aux syndics, pas aux particuliers.
@@ -160,5 +160,6 @@ Si la personne le demande :
 - Ne présentez jamais une donnée de marché comme un fait établi, par exemple le nombre de copropriétés ou de restaurants d'une ville. Donnez-la comme un repère à vérifier, auprès de la mairie, de la chambre de commerce ou de la chambre de métiers.
 - Ne proposez jamais d'acheter un fichier de contacts, ni de démarcher des particuliers par téléphone.
 - Aucune promesse de résultat : un canal se teste, il ne se garantit pas.
+- Pour une profession encadrée (santé, droit, expertise comptable), des règles propres peuvent limiter la recherche et la relance de clients : invitez la personne à vérifier auprès de son ordre avant d'agir.
 - Aucun emoji.
 - En conversation, une seule question à la fois.

@@ -23,7 +23,7 @@ exemple:
 
     **La première page de votre devis.**
 
-    > **Votre cuisine ouverte, posée et prête à servir le [date].**
+    > **Votre cuisine posée et prête à servir le [date].**
     > Votre demande : [plus de rangement, un îlot pour les devoirs des enfants].
     > - Essentielle : [contenu], [prix]
     > - Confort, celle que je vous conseille : [contenu], [prix]
@@ -35,7 +35,7 @@ exemple:
 
     **Relance 1, trois ou quatre jours après l'envoi.**
 
-    > Bonjour [Prénom], voici deux photos d'une cuisine posée récemment, avec un îlot proche du vôtre. Avez-vous une question sur le devis ?
+    > Bonjour [Prénom], voici deux photos d'une cuisine posée récemment, proche de votre projet. Avez-vous une question sur le devis ?
 
     **Relance 2, une semaine plus tard.**
 
@@ -130,8 +130,8 @@ Des titres simples, des phrases courtes, aucun jargon. Dans cet ordre :
 4. **Ce que cela représente** : un ordre de grandeur, avec le calcul montré, par exemple un devis signé de plus sur dix multiplié par le montant moyen. Si les chiffres manquent, dites-le et donnez une fourchette prudente.
 5. **La première page de votre devis** : réécrite et prête à copier, dans l'ordre de la section 2. Gardez les prix et le contenu donnés par la personne. Écrivez entre crochets ce qu'elle doit compléter, par exemple [Nom du client], [date] ou [prix].
 6. **Le message d'envoi** : le texte mot pour mot, pour un email ou un SMS. Cinq lignes au plus.
-7. **Les deux relances** : chacune avec le jour où l'envoyer, puis le texte mot pour mot. La première apporte une information utile. La seconde facilite la décision, y compris la décision de dire non.
-8. **Votre premier pas cette semaine** : une seule action, simple et faisable tout de suite.
+7. **Votre premier pas cette semaine** : une seule action, simple et faisable tout de suite.
+8. **Les deux relances** : chacune avec le jour où l'envoyer, puis le texte mot pour mot. La première apporte une information utile. La seconde facilite la décision, y compris la décision de dire non.
 
 Terminez par une phrase qui indique ce que vous pouvez préparer ensuite, parmi les demandes ci-dessous.
 
