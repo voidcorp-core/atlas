@@ -2,6 +2,13 @@
 
 Toutes les modifications notables de ce projet seront documentées dans ce fichier.
 
+## [3.5.0](https://github.com/voidcorp-core/atlas/compare/v3.4.0...v3.5.0) (2026-12-18)
+
+
+### Ajouté
+
+* **ressources:** lot 3, savoir où vous en êtes et où vous allez ([#55](https://github.com/voidcorp-core/atlas/issues/55)) ([bd9b725](https://github.com/voidcorp-core/atlas/commit/bd9b7250b3c09c368c974a8d0640f0c5734a713a))
+
 ## [3.4.0](https://github.com/voidcorp-core/atlas/compare/v3.3.0...v3.4.0) (2026-12-18)
 
 
