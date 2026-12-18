@@ -81,6 +81,13 @@ declared in `meta.json`. The CI refuses any score that falls in no level or in t
 recommendation to a resource missing from the published catalogue, and any identifier without
 text or text without identifier.
 
+Each question carries a required `ecart` (gap) of at most 220 characters: what the reader loses
+without the practice, then what it makes possible. The site shows it under "Ce qui vous manque"
+for the questions where the reader scored low. Options are displayed in the order of
+`meta.json`, and that order is free: no rule expects ascending points, so the best answer is
+not always the last one. A level text must hold for every score in its range, worst case
+included.
+
 ---
 
 ## Consuming the data

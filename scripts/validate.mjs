@@ -353,7 +353,10 @@ for (const { meta, document, directory } of ressources) {
 
 // --- évaluation ----------------------------------------------------------
 // Le site calcule le score par une fonction pure, à partir de cette structure
-// seule : la somme des points des options choisies désigne un niveau. Chaque
+// seule : la somme des points des options choisies désigne un niveau. L'ordre
+// des options est l'ordre d'affichage, libre : aucune règle ne suppose des
+// points croissants, pour que la meilleure réponse ne soit pas toujours la
+// dernière. Le score maximum prend donc le maximum de chaque question. Chaque
 // règle ci-dessous ferme un cas où ce calcul tomberait à côté - un score sans
 // niveau, un score dans deux niveaux, une recommandation vers une page absente.
 const evaluation = loadEvaluation()
@@ -417,7 +420,14 @@ const evaluationTextSchema = z.strictObject({
   // structure, la parité est contrôlée plus bas.
   questions: z.record(
     slug,
-    z.strictObject({ libelle: z.string().min(1), options: z.record(slug, z.string().min(1)) })
+    z.strictObject({
+      libelle: z.string().min(1),
+      // Ce que la personne perd sans la pratique, puis ce qu'elle rend
+      // possible. Le site l'affiche dans « Ce qui vous manque » pour les
+      // questions où elle a peu de points : une ou deux phrases, pas plus.
+      ecart: z.string().trim().min(1, 'écart vide').max(220, 'écart de plus de 220 caractères'),
+      options: z.record(slug, z.string().min(1)),
+    })
   ),
   niveaux: z.record(slug, z.strictObject({ nom: z.string().min(1), texte: z.string().min(1) })),
 })

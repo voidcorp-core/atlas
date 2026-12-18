@@ -158,8 +158,10 @@ write(
 )
 
 // L'évaluation du niveau en IA : structure et texte fusionnés, dans l'ordre de
-// meta.json. Le site n'a qu'à additionner les points des options choisies et
-// prendre le niveau dont les bornes, incluses, contiennent la somme.
+// meta.json, qui est l'ordre d'affichage. Le site n'a qu'à additionner les
+// points des options choisies et prendre le niveau dont les bornes, incluses,
+// contiennent la somme ; il affiche l'écart des questions où la personne a peu
+// de points.
 const evaluation = loadEvaluation()
 const texte = evaluation.document.data
 write('evaluation.fr.json', {
@@ -169,6 +171,7 @@ write('evaluation.fr.json', {
   questions: evaluation.meta.questions.map(({ id, options }) => ({
     id,
     libelle: texte.questions[id].libelle,
+    ecart: texte.questions[id].ecart,
     options: options.map((option) => ({
       id: option.id,
       libelle: texte.questions[id].options[option.id],
