@@ -209,7 +209,7 @@
         },
         {
           "id": "abandonnee",
-          "libelle": "J'en ai monté une, qui ne tourne plus",
+          "libelle": "J'en ai monté au moins une, qui ne tourne plus",
           "points": 1
         },
         {
@@ -288,7 +288,7 @@
     {
       "id": "niveau-a",
       "nom": "L'essentiel reste à installer",
-      "texte": "La plupart des pratiques de cette évaluation ne sont pas encore installées chez vous. Ce qui vous manque, juste en dessous, part de vos propres réponses : c'est par là que l'on commence. Ces trois ressources la mettent tout de suite au travail sur votre entreprise : le temps qu'elle peut vous rendre, la phrase qui présente votre offre et le message pour vos anciens clients.",
+      "texte": "La plupart des pratiques de cette évaluation ne sont pas encore installées chez vous. Ce qui vous manque, juste en dessous, part de vos propres réponses : c'est par là que l'on commence. Ces trois ressources mettent l'IA tout de suite au travail sur votre entreprise : le temps qu'elle peut vous rendre, la phrase qui présente votre offre et le message pour vos anciens clients.",
       "min": 0,
       "max": 7,
       "ressources": [

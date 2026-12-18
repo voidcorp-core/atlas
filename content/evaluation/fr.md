@@ -65,7 +65,7 @@ questions:
     options:
       plusieurs: Plusieurs tournent seules, et je vérifie régulièrement qu'elles font le bon travail
       une-tourne: Au moins une tourne seule aujourd'hui
-      abandonnee: J'en ai monté une, qui ne tourne plus
+      abandonnee: J'en ai monté au moins une, qui ne tourne plus
       regarde: J'ai regardé des outils comme Make, Zapier ou n8n, sans rien monter
       a-la-main: "Oui : moi, tous les lundis, à la main"
   reutilisation:
@@ -88,7 +88,7 @@ questions:
 niveaux:
   niveau-a:
     nom: L'essentiel reste à installer
-    texte: "La plupart des pratiques de cette évaluation ne sont pas encore installées chez vous. Ce qui vous manque, juste en dessous, part de vos propres réponses : c'est par là que l'on commence. Ces trois ressources la mettent tout de suite au travail sur votre entreprise : le temps qu'elle peut vous rendre, la phrase qui présente votre offre et le message pour vos anciens clients."
+    texte: "La plupart des pratiques de cette évaluation ne sont pas encore installées chez vous. Ce qui vous manque, juste en dessous, part de vos propres réponses : c'est par là que l'on commence. Ces trois ressources mettent l'IA tout de suite au travail sur votre entreprise : le temps qu'elle peut vous rendre, la phrase qui présente votre offre et le message pour vos anciens clients."
   niveau-b:
     nom: Des pratiques commencées, à approfondir
     texte: Vous avez déjà commencé plusieurs pratiques. Sur l'ensemble de cette évaluation, au moins la moitié peuvent encore aller plus loin. Au-delà, l'IA peut porter des sujets qui pèsent sur vos ventes, à condition de lui donner le bon contexte et de vérifier ce qu'elle rend. Ces trois ressources partent de vos clients, de vos devis et de vos prix, là où une réponse précise compte le plus.
