@@ -42,7 +42,7 @@ questions:
       toujours-pareil: J'utilise toujours le même, de la même façon
       essaye: J'ai essayé un autre mode une fois, pour voir. Puis retour aux habitudes
       active: J'active la recherche sur le web ou l'analyse de fichiers quand la tâche le demande
-      choisit: "Je choisis le modèle, c'est-à-dire la version de l'IA, et le mode selon la tâche : raisonnement poussé, recherche, tableur, image"
+      choisit: "Je choisis le modèle, c'est-à-dire la version de l'IA, et le mode selon la tâche : raisonnement poussé, recherche, analyse de tableau, image"
   fichiers:
     libelle: "L'IA travaille-t-elle sur vos documents : devis, tableaux, contrats, emails ?"
     ecart: Sans vos fichiers, l'IA travaille à l'aveugle et vous recopiez tout à la main. Avec eux, elle compare des devis, résume un contrat ou vous rend un tableau à relire avant de l'envoyer.
@@ -64,7 +64,8 @@ questions:
     ecart: Sans automatisation, c'est-à-dire un enchaînement qui se lance seul, chaque relance et chaque tri d'emails repasse par vous. Avec Make, Zapier ou n8n, la tâche part seule et l'IA y fait sa part.
     options:
       plusieurs: Plusieurs tournent seules, et je vérifie régulièrement qu'elles font le bon travail
-      une-fois: J'en ai monté une, une fois
+      une-tourne: Au moins une tourne seule aujourd'hui
+      abandonnee: J'en ai monté une, qui ne tourne plus
       regarde: J'ai regardé des outils comme Make, Zapier ou n8n, sans rien monter
       a-la-main: "Oui : moi, tous les lundis, à la main"
   reutilisation:
@@ -72,7 +73,7 @@ questions:
     ecart: Une bonne demande refaite de mémoire perd ses meilleurs détails, et personne d'autre ne peut s'en servir. Enregistrée, elle repart chaque fois de sa meilleure version, pour vous comme pour votre équipe.
     options:
       fichier: J'en garde quelques-unes dans un fichier
-      enregistrees: Elles sont enregistrées dans l'assistant, par exemple dans un GPT, un Gem ou un projet
+      enregistrees: Elles sont enregistrées dans l'assistant, par exemple dans un projet, ou dans un GPT ou un Gem, c'est-à-dire un assistant réglé une fois pour une tâche précise
       competences: Elles sont installées comme compétences (des « skills », que l'assistant applique de lui-même quand la tâche s'y prête) ou partagées avec mon équipe, avec des exemples
       historique: Je repars de zéro. Ma meilleure demande dort quelque part dans l'historique
   mesure:
@@ -82,18 +83,19 @@ questions:
       non: Non, je n'ai jamais regardé
       pas-s-en-passer: Je sais juste que je ne pourrais plus m'en passer
       taches: Je sais quelles tâches vont plus vite avec elle
+      compare: J'ai comparé, sur quelques tâches, le temps qu'elles prennent avec et sans elle
       estime: J'ai estimé le temps gagné tâche par tâche, et je choisis où l'utiliser ensuite
 niveaux:
   niveau-a:
     nom: L'essentiel reste à installer
-    texte: "La plupart des pratiques de cette évaluation ne sont pas encore installées chez vous. Au-delà, l'IA peut connaître votre entreprise et travailler sur vos propres documents, au lieu de répondre comme à n'importe qui. Ces trois ressources la mettent tout de suite au travail sur votre entreprise : le temps qu'elle peut vous rendre, la phrase qui présente votre offre et le message pour vos anciens clients."
+    texte: "La plupart des pratiques de cette évaluation ne sont pas encore installées chez vous. Ce qui vous manque, juste en dessous, part de vos propres réponses : c'est par là que l'on commence. Ces trois ressources la mettent tout de suite au travail sur votre entreprise : le temps qu'elle peut vous rendre, la phrase qui présente votre offre et le message pour vos anciens clients."
   niveau-b:
     nom: Des pratiques commencées, à approfondir
-    texte: Vous avez commencé plusieurs pratiques, et au moins la moitié peuvent encore aller plus loin. Au-delà, l'IA peut porter des sujets qui pèsent sur vos ventes, à condition de lui donner le bon contexte et de vérifier ce qu'elle rend. Ces trois ressources partent de vos clients, de vos devis et de vos prix, là où une réponse précise compte le plus.
+    texte: Vous avez déjà commencé plusieurs pratiques. Sur l'ensemble de cette évaluation, au moins la moitié peuvent encore aller plus loin. Au-delà, l'IA peut porter des sujets qui pèsent sur vos ventes, à condition de lui donner le bon contexte et de vérifier ce qu'elle rend. Ces trois ressources partent de vos clients, de vos devis et de vos prix, là où une réponse précise compte le plus.
   niveau-c:
     nom: Une pratique étendue, à pousser plus loin
-    texte: "Vous avez commencé plus de la moitié des pratiques, et plusieurs peuvent encore aller plus loin. Au-delà, l'IA fait plus qu'accélérer votre travail : reliée à vos outils et nourrie de votre savoir-faire, elle peut porter une partie du travail des autres. Ces trois ressources vous aident à mettre votre savoir-faire par écrit, à déléguer sans tout refaire, puis à suivre les bons chiffres chaque semaine."
+    texte: "Vous avez commencé plus de la moitié des pratiques de cette évaluation. Sur l'ensemble, au moins trois peuvent encore aller plus loin. Au-delà, l'IA fait plus qu'accélérer votre travail : reliée à vos outils et nourrie de votre savoir-faire, elle peut porter une partie du travail des autres. Ces trois ressources vous aident à mettre votre savoir-faire par écrit, à déléguer sans tout refaire, puis à suivre les bons chiffres chaque semaine."
   niveau-d:
     nom: Une pratique avancée
-    texte: Vous avez commencé presque toutes les pratiques, et plusieurs vont déjà aussi loin que cette évaluation le mesure. Au-delà, l'IA peut vous aider à regarder devant vous, pas seulement à aller plus vite. Ces trois ressources portent sur votre trésorerie des prochains mois, votre plan d'action et vos prochains rendez-vous de vente.
+    texte: Vous avez commencé la plupart des pratiques de cette évaluation, sinon toutes, et au moins quatre vont déjà aussi loin qu'elle le mesure. Au-delà, l'IA peut vous aider à regarder devant vous, pas seulement à aller plus vite. Ces trois ressources portent sur votre trésorerie des prochains mois, votre plan d'action et vos prochains rendez-vous de vente.
 ---

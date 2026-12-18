@@ -425,7 +425,7 @@ const evaluationTextSchema = z.strictObject({
       // Ce que la personne perd sans la pratique, puis ce qu'elle rend
       // possible. Le site l'affiche dans « Ce qui vous manque » pour les
       // questions où elle a peu de points : une ou deux phrases, pas plus.
-      ecart: z.string().min(1, 'écart vide').max(220, 'écart de plus de 220 caractères'),
+      ecart: z.string().trim().min(1, 'écart vide').max(220, 'écart de plus de 220 caractères'),
       options: z.record(slug, z.string().min(1)),
     })
   ),

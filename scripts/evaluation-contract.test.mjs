@@ -277,6 +277,9 @@ const rejets = [
   ['un écart vide', /écart vide/, (e) => {
     e.front.questions.contexte.ecart = ''
   }],
+  ['un écart fait d’espaces, qui afficherait un bloc vide', /écart vide/, (e) => {
+    e.front.questions.contexte.ecart = '   '
+  }],
   ['un écart de plus de 220 caractères', /écart de plus de 220 caractères/, (e) => {
     e.front.questions.contexte.ecart = 'Sans cette pratique, vous perdez du temps. '.repeat(6)
   }],

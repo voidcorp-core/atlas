@@ -155,8 +155,12 @@
           "points": 3
         },
         {
-          "id": "une-fois",
+          "id": "une-tourne",
           "points": 2
+        },
+        {
+          "id": "abandonnee",
+          "points": 1
         },
         {
           "id": "regarde",
@@ -198,10 +202,14 @@
         },
         {
           "id": "pas-s-en-passer",
-          "points": 1
+          "points": 0
         },
         {
           "id": "taches",
+          "points": 1
+        },
+        {
+          "id": "compare",
           "points": 2
         },
         {

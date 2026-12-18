@@ -133,7 +133,7 @@
         },
         {
           "id": "choisit",
-          "libelle": "Je choisis le modèle, c'est-à-dire la version de l'IA, et le mode selon la tâche : raisonnement poussé, recherche, tableur, image",
+          "libelle": "Je choisis le modèle, c'est-à-dire la version de l'IA, et le mode selon la tâche : raisonnement poussé, recherche, analyse de tableau, image",
           "points": 3
         }
       ]
@@ -203,9 +203,14 @@
           "points": 3
         },
         {
-          "id": "une-fois",
-          "libelle": "J'en ai monté une, une fois",
+          "id": "une-tourne",
+          "libelle": "Au moins une tourne seule aujourd'hui",
           "points": 2
+        },
+        {
+          "id": "abandonnee",
+          "libelle": "J'en ai monté une, qui ne tourne plus",
+          "points": 1
         },
         {
           "id": "regarde",
@@ -231,7 +236,7 @@
         },
         {
           "id": "enregistrees",
-          "libelle": "Elles sont enregistrées dans l'assistant, par exemple dans un GPT, un Gem ou un projet",
+          "libelle": "Elles sont enregistrées dans l'assistant, par exemple dans un projet, ou dans un GPT ou un Gem, c'est-à-dire un assistant réglé une fois pour une tâche précise",
           "points": 2
         },
         {
@@ -259,11 +264,16 @@
         {
           "id": "pas-s-en-passer",
           "libelle": "Je sais juste que je ne pourrais plus m'en passer",
-          "points": 1
+          "points": 0
         },
         {
           "id": "taches",
           "libelle": "Je sais quelles tâches vont plus vite avec elle",
+          "points": 1
+        },
+        {
+          "id": "compare",
+          "libelle": "J'ai comparé, sur quelques tâches, le temps qu'elles prennent avec et sans elle",
           "points": 2
         },
         {
@@ -278,7 +288,7 @@
     {
       "id": "niveau-a",
       "nom": "L'essentiel reste à installer",
-      "texte": "La plupart des pratiques de cette évaluation ne sont pas encore installées chez vous. Au-delà, l'IA peut connaître votre entreprise et travailler sur vos propres documents, au lieu de répondre comme à n'importe qui. Ces trois ressources la mettent tout de suite au travail sur votre entreprise : le temps qu'elle peut vous rendre, la phrase qui présente votre offre et le message pour vos anciens clients.",
+      "texte": "La plupart des pratiques de cette évaluation ne sont pas encore installées chez vous. Ce qui vous manque, juste en dessous, part de vos propres réponses : c'est par là que l'on commence. Ces trois ressources la mettent tout de suite au travail sur votre entreprise : le temps qu'elle peut vous rendre, la phrase qui présente votre offre et le message pour vos anciens clients.",
       "min": 0,
       "max": 7,
       "ressources": [
@@ -291,7 +301,7 @@
     {
       "id": "niveau-b",
       "nom": "Des pratiques commencées, à approfondir",
-      "texte": "Vous avez commencé plusieurs pratiques, et au moins la moitié peuvent encore aller plus loin. Au-delà, l'IA peut porter des sujets qui pèsent sur vos ventes, à condition de lui donner le bon contexte et de vérifier ce qu'elle rend. Ces trois ressources partent de vos clients, de vos devis et de vos prix, là où une réponse précise compte le plus.",
+      "texte": "Vous avez déjà commencé plusieurs pratiques. Sur l'ensemble de cette évaluation, au moins la moitié peuvent encore aller plus loin. Au-delà, l'IA peut porter des sujets qui pèsent sur vos ventes, à condition de lui donner le bon contexte et de vérifier ce qu'elle rend. Ces trois ressources partent de vos clients, de vos devis et de vos prix, là où une réponse précise compte le plus.",
       "min": 8,
       "max": 15,
       "ressources": [
@@ -304,7 +314,7 @@
     {
       "id": "niveau-c",
       "nom": "Une pratique étendue, à pousser plus loin",
-      "texte": "Vous avez commencé plus de la moitié des pratiques, et plusieurs peuvent encore aller plus loin. Au-delà, l'IA fait plus qu'accélérer votre travail : reliée à vos outils et nourrie de votre savoir-faire, elle peut porter une partie du travail des autres. Ces trois ressources vous aident à mettre votre savoir-faire par écrit, à déléguer sans tout refaire, puis à suivre les bons chiffres chaque semaine.",
+      "texte": "Vous avez commencé plus de la moitié des pratiques de cette évaluation. Sur l'ensemble, au moins trois peuvent encore aller plus loin. Au-delà, l'IA fait plus qu'accélérer votre travail : reliée à vos outils et nourrie de votre savoir-faire, elle peut porter une partie du travail des autres. Ces trois ressources vous aident à mettre votre savoir-faire par écrit, à déléguer sans tout refaire, puis à suivre les bons chiffres chaque semaine.",
       "min": 16,
       "max": 23,
       "ressources": [
@@ -317,7 +327,7 @@
     {
       "id": "niveau-d",
       "nom": "Une pratique avancée",
-      "texte": "Vous avez commencé presque toutes les pratiques, et plusieurs vont déjà aussi loin que cette évaluation le mesure. Au-delà, l'IA peut vous aider à regarder devant vous, pas seulement à aller plus vite. Ces trois ressources portent sur votre trésorerie des prochains mois, votre plan d'action et vos prochains rendez-vous de vente.",
+      "texte": "Vous avez commencé la plupart des pratiques de cette évaluation, sinon toutes, et au moins quatre vont déjà aussi loin qu'elle le mesure. Au-delà, l'IA peut vous aider à regarder devant vous, pas seulement à aller plus vite. Ces trois ressources portent sur votre trésorerie des prochains mois, votre plan d'action et vos prochains rendez-vous de vente.",
       "min": 24,
       "max": 30,
       "ressources": [
