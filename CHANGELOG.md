@@ -2,6 +2,13 @@
 
 Toutes les modifications notables de ce projet seront documentées dans ce fichier.
 
+## [3.6.0](https://github.com/voidcorp-core/atlas/compare/v3.5.0...v3.6.0) (2026-12-18)
+
+
+### Ajouté
+
+* **evaluation:** l'évaluation du niveau en IA, sans appel au modèle ([#57](https://github.com/voidcorp-core/atlas/issues/57)) ([838816c](https://github.com/voidcorp-core/atlas/commit/838816ccc832a44231caed4b38b305f08c16b221))
+
 ## [3.5.0](https://github.com/voidcorp-core/atlas/compare/v3.4.0...v3.5.0) (2026-12-18)
 
 
