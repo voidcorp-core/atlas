@@ -39,10 +39,10 @@ questions:
       notees: J'en ai quelques-unes notées quelque part
       rangees: Oui, rangées, et je m'en sers chaque semaine
   relecture:
-    libelle: Avant d'envoyer à un client un texte écrit avec l'IA, que faites-vous ?
+    libelle: Avant d'utiliser un texte ou une réponse de l'IA, que faites-vous ?
     options:
-      pas-d-envoi: Je n'en envoie pas pour l'instant
-      tel-quel: Je l'envoie presque tel quel
+      pas-encore: Je ne m'en sers pas encore
+      presque-tel-quel: Je l'utilise presque tel quel
       ton: Je le relis et j'ajuste le ton
       faits: Je vérifie chaque fait, chaque chiffre et chaque nom
   temps-gagne:
@@ -56,20 +56,20 @@ questions:
     libelle: Avez-vous déjà automatisé une tâche répétitive avec l'IA, ou relié l'IA à un autre outil (agenda, messagerie, tableur) ?
     options:
       non: Non, pas pour l'instant
-      y-pense: Non, mais j'y pense
-      une-fois: Une fois, pour essayer
+      essaye: J'ai essayé, sans aller au bout
+      une-fois: Une fois, et ça a marché
       en-place: Oui, une tâche tourne sans que je m'en occupe
 niveaux:
-  decouverte:
-    nom: Vous découvrez
-    texte: L'IA n'a pas encore vraiment trouvé sa place dans votre semaine. Le plus utile maintenant, c'est de la voir travailler sur votre propre entreprise. Ces trois ressources montrent ce qu'elle peut préparer pour vous, puis vous donnent la phrase qui présente votre offre et le message pour vos anciens clients.
-  occasionnel:
-    nom: Vous l'utilisez de temps en temps
-    texte: Vous vous servez déjà de l'IA, de temps en temps. Le plus utile maintenant, c'est de lui confier des sujets qui pèsent sur vos ventes, en lui décrivant bien votre entreprise. Ces trois ressources partent de vos clients, de vos devis et de vos prix, là où une réponse précise compte le plus.
-  hebdomadaire:
-    nom: Vous l'utilisez chaque semaine
-    texte: L'IA fait déjà partie de votre semaine. Le plus utile maintenant, c'est d'écrire ce que vous êtes seul à savoir faire, pour le confier à l'IA ou à quelqu'un d'autre. Ces trois ressources vous aident à le mettre par écrit, à déléguer sans tout refaire, puis à suivre les bons chiffres chaque semaine.
-  organise:
-    nom: Vous l'avez organisée
-    texte: L'IA a déjà une place organisée dans votre travail. Le plus utile maintenant, c'est de l'utiliser pour regarder devant vous, pas seulement pour aller plus vite. Ces trois ressources portent sur votre trésorerie des trois prochains mois, votre plan d'action et vos prochains rendez-vous de vente.
+  premiers-usages:
+    nom: Vos premiers usages
+    texte: Vous faites encore peu de choses avec l'IA, ou rien pour l'instant. Le plus utile maintenant, c'est de la voir travailler sur votre propre entreprise. Ces trois ressources montrent ce qu'elle peut préparer pour vous, puis vous donnent la phrase qui présente votre offre et le message pour vos anciens clients.
+  quelques-usages:
+    nom: Quelques usages en place
+    texte: Vous avez déjà quelques usages de l'IA. Le plus utile maintenant, c'est de lui confier des sujets qui pèsent sur vos ventes, en lui décrivant bien votre entreprise. Ces trois ressources partent de vos clients, de vos devis et de vos prix, là où une réponse précise compte le plus.
+  usages-installes:
+    nom: Des usages installés
+    texte: Vous avez déjà installé plusieurs façons de travailler avec l'IA. Le plus utile maintenant, c'est d'écrire ce que vous êtes seul à savoir faire, pour le confier à l'IA ou à quelqu'un d'autre. Ces trois ressources vous aident à le mettre par écrit, à déléguer sans tout refaire, puis à suivre les bons chiffres chaque semaine.
+  usages-organises:
+    nom: Des usages organisés
+    texte: Vous avez déjà beaucoup de pratiques en place avec l'IA. Le plus utile maintenant, c'est de l'utiliser pour regarder devant vous, pas seulement pour aller plus vite. Ces trois ressources portent sur votre trésorerie des trois prochains mois, votre plan d'action et vos prochains rendez-vous de vente.
 ---

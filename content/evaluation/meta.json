@@ -109,11 +109,11 @@
       "id": "relecture",
       "options": [
         {
-          "id": "pas-d-envoi",
+          "id": "pas-encore",
           "points": 0
         },
         {
-          "id": "tel-quel",
+          "id": "presque-tel-quel",
           "points": 1
         },
         {
@@ -155,7 +155,7 @@
           "points": 0
         },
         {
-          "id": "y-pense",
+          "id": "essaye",
           "points": 1
         },
         {
@@ -171,7 +171,7 @@
   ],
   "niveaux": [
     {
-      "id": "decouverte",
+      "id": "premiers-usages",
       "min": 0,
       "max": 5,
       "ressources": [
@@ -182,7 +182,7 @@
       "module": null
     },
     {
-      "id": "occasionnel",
+      "id": "quelques-usages",
       "min": 6,
       "max": 11,
       "ressources": [
@@ -193,7 +193,7 @@
       "module": null
     },
     {
-      "id": "hebdomadaire",
+      "id": "usages-installes",
       "min": 12,
       "max": 18,
       "ressources": [
@@ -204,7 +204,7 @@
       "module": null
     },
     {
-      "id": "organise",
+      "id": "usages-organises",
       "min": 19,
       "max": 24,
       "ressources": [

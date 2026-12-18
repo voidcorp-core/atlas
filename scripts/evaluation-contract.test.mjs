@@ -224,20 +224,23 @@ const rejets = [
   ['une question sans texte', /« automatisation » déclaré dans meta\.json sans texte/, (e) => {
     delete e.front.questions.automatisation
   }],
+  ['un texte de question sans question', /« inconnue » rédigé dans fr\.md sans déclaration/, (e) => {
+    e.front.questions.inconnue = { libelle: 'Une question qui n’existe pas ?', options: { oui: 'Oui' } }
+  }],
   ['une option sans texte', /question frequence, options : « jamais » déclaré dans meta\.json sans texte/, (e) => {
     delete e.front.questions.frequence.options.jamais
   }],
   ['un texte d’option sans option', /question frequence, options : « rarement » rédigé dans fr\.md sans déclaration/, (e) => {
     e.front.questions.frequence.options.rarement = 'Rarement'
   }],
-  ['un niveau sans texte', /niveaux : « organise » déclaré dans meta\.json sans texte/, (e) => {
-    delete e.front.niveaux.organise
+  ['un niveau sans texte', /niveaux : « usages-organises » déclaré dans meta\.json sans texte/, (e) => {
+    delete e.front.niveaux['usages-organises']
   }],
   ['un texte de niveau sans niveau', /niveaux : « expert » rédigé dans fr\.md sans déclaration/, (e) => {
     e.front.niveaux.expert = { nom: 'Vous êtes expert', texte: 'Un niveau qui n’existe pas.' }
   }],
   ['un jeton {{…}} dans le texte', /jeton \{\{…\}\} interdit/, (e) => {
-    e.front.niveaux.decouverte.texte = `${e.front.niveaux.decouverte.texte} {{PRENOM}}`
+    e.front.niveaux['premiers-usages'].texte = `${e.front.niveaux['premiers-usages'].texte} {{PRENOM}}`
   }],
   ['un corps après le frontmatter', /corps inattendu/, (e) => {
     e.corps = '\nUn texte qui ne serait jamais publié.\n'

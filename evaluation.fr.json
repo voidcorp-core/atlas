@@ -135,16 +135,16 @@
     },
     {
       "id": "relecture",
-      "libelle": "Avant d'envoyer à un client un texte écrit avec l'IA, que faites-vous ?",
+      "libelle": "Avant d'utiliser un texte ou une réponse de l'IA, que faites-vous ?",
       "options": [
         {
-          "id": "pas-d-envoi",
-          "libelle": "Je n'en envoie pas pour l'instant",
+          "id": "pas-encore",
+          "libelle": "Je ne m'en sers pas encore",
           "points": 0
         },
         {
-          "id": "tel-quel",
-          "libelle": "Je l'envoie presque tel quel",
+          "id": "presque-tel-quel",
+          "libelle": "Je l'utilise presque tel quel",
           "points": 1
         },
         {
@@ -195,13 +195,13 @@
           "points": 0
         },
         {
-          "id": "y-pense",
-          "libelle": "Non, mais j'y pense",
+          "id": "essaye",
+          "libelle": "J'ai essayé, sans aller au bout",
           "points": 1
         },
         {
           "id": "une-fois",
-          "libelle": "Une fois, pour essayer",
+          "libelle": "Une fois, et ça a marché",
           "points": 2
         },
         {
@@ -214,9 +214,9 @@
   ],
   "niveaux": [
     {
-      "id": "decouverte",
-      "nom": "Vous découvrez",
-      "texte": "L'IA n'a pas encore vraiment trouvé sa place dans votre semaine. Le plus utile maintenant, c'est de la voir travailler sur votre propre entreprise. Ces trois ressources montrent ce qu'elle peut préparer pour vous, puis vous donnent la phrase qui présente votre offre et le message pour vos anciens clients.",
+      "id": "premiers-usages",
+      "nom": "Vos premiers usages",
+      "texte": "Vous faites encore peu de choses avec l'IA, ou rien pour l'instant. Le plus utile maintenant, c'est de la voir travailler sur votre propre entreprise. Ces trois ressources montrent ce qu'elle peut préparer pour vous, puis vous donnent la phrase qui présente votre offre et le message pour vos anciens clients.",
       "min": 0,
       "max": 5,
       "ressources": [
@@ -227,9 +227,9 @@
       "module": null
     },
     {
-      "id": "occasionnel",
-      "nom": "Vous l'utilisez de temps en temps",
-      "texte": "Vous vous servez déjà de l'IA, de temps en temps. Le plus utile maintenant, c'est de lui confier des sujets qui pèsent sur vos ventes, en lui décrivant bien votre entreprise. Ces trois ressources partent de vos clients, de vos devis et de vos prix, là où une réponse précise compte le plus.",
+      "id": "quelques-usages",
+      "nom": "Quelques usages en place",
+      "texte": "Vous avez déjà quelques usages de l'IA. Le plus utile maintenant, c'est de lui confier des sujets qui pèsent sur vos ventes, en lui décrivant bien votre entreprise. Ces trois ressources partent de vos clients, de vos devis et de vos prix, là où une réponse précise compte le plus.",
       "min": 6,
       "max": 11,
       "ressources": [
@@ -240,9 +240,9 @@
       "module": null
     },
     {
-      "id": "hebdomadaire",
-      "nom": "Vous l'utilisez chaque semaine",
-      "texte": "L'IA fait déjà partie de votre semaine. Le plus utile maintenant, c'est d'écrire ce que vous êtes seul à savoir faire, pour le confier à l'IA ou à quelqu'un d'autre. Ces trois ressources vous aident à le mettre par écrit, à déléguer sans tout refaire, puis à suivre les bons chiffres chaque semaine.",
+      "id": "usages-installes",
+      "nom": "Des usages installés",
+      "texte": "Vous avez déjà installé plusieurs façons de travailler avec l'IA. Le plus utile maintenant, c'est d'écrire ce que vous êtes seul à savoir faire, pour le confier à l'IA ou à quelqu'un d'autre. Ces trois ressources vous aident à le mettre par écrit, à déléguer sans tout refaire, puis à suivre les bons chiffres chaque semaine.",
       "min": 12,
       "max": 18,
       "ressources": [
@@ -253,9 +253,9 @@
       "module": null
     },
     {
-      "id": "organise",
-      "nom": "Vous l'avez organisée",
-      "texte": "L'IA a déjà une place organisée dans votre travail. Le plus utile maintenant, c'est de l'utiliser pour regarder devant vous, pas seulement pour aller plus vite. Ces trois ressources portent sur votre trésorerie des trois prochains mois, votre plan d'action et vos prochains rendez-vous de vente.",
+      "id": "usages-organises",
+      "nom": "Des usages organisés",
+      "texte": "Vous avez déjà beaucoup de pratiques en place avec l'IA. Le plus utile maintenant, c'est de l'utiliser pour regarder devant vous, pas seulement pour aller plus vite. Ces trois ressources portent sur votre trésorerie des trois prochains mois, votre plan d'action et vos prochains rendez-vous de vente.",
       "min": 19,
       "max": 24,
       "ressources": [
