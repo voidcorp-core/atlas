@@ -67,6 +67,27 @@ card, write the report - because those are three separate model calls, not three
 text. Turn ceilings and card axes are declared in metadata so that the cost of an interview is
 bounded by construction rather than by convention.
 
+### The AI level self-assessment
+
+`content/evaluation/` holds a single self-assessment, in French only, that runs on the site
+without any model call. Its questions ask what the reader already does with AI, not what they
+know. The site adds up the integer points of the chosen options and shows the level whose
+inclusive `min`/`max` bounds contain the sum, with three catalogue resources in recommended
+order and an optional training `module`. No points, badges or progress are shown: a level
+describes a starting point.
+
+As elsewhere, `meta.json` holds the structure and `fr.md` the text, keyed by the identifiers
+declared in `meta.json`. The CI refuses any score that falls in no level or in two, a
+recommendation to a resource missing from the published catalogue, and any identifier without
+text or text without identifier.
+
+Each question carries a required `ecart` (gap) of at most 220 characters: what the reader loses
+without the practice, then what it makes possible. The site shows it under "Ce qui vous manque"
+for the questions where the reader scored low. Options are displayed in the order of
+`meta.json`, and that order is free: no rule expects ascending points, so the best answer is
+not always the last one. A level text must hold for every score in its range, worst case
+included.
+
 ---
 
 ## Consuming the data
@@ -79,7 +100,7 @@ https://raw.githubusercontent.com/voidcorp-core/atlas/refs/heads/main/cartograph
 ```
 
 Available resources: `prompts`, `cartographies`, `guides`, `tools`, `labels` - each in `.fr.json`
-and `.en.json`.
+and `.en.json`. The self-assessment is published as `evaluation.fr.json`, French only.
 
 **Stability contract.** Fields may be added; they are not removed and their types do not change
 without coordination with the site. Treat the data as untrusted until you have validated it
@@ -103,6 +124,7 @@ content/
   cartographies/<id>/   meta.json, entretien|carte|dossier × fr|en
   prompts/<id>/         meta.json, fr.md, en.md
   guides/<slug>/        meta.json, fr.md, en.md
+  evaluation/           meta.json, fr.md - the AI level self-assessment
   tools/<id>.json
 scripts/
   load.mjs              reads the source

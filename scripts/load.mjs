@@ -108,3 +108,41 @@ export function loadCartographies() {
     return { meta, documents, directory: id }
   })
 }
+
+/**
+ * Ressources : la boîte à outils des dirigeants de TPE, chacune livrée en skill
+ * installable et essayable une fois sur le site.
+ *
+ * Français seul, par décision : la règle de parité FR/EN des autres types ne
+ * s'applique pas ici. Une ressource n'a donc que `meta.json` et `fr.md`.
+ */
+export function loadRessources() {
+  const base = join(ROOT, 'content/ressources')
+
+  return directoriesIn(base).map((id) => {
+    const meta = readJson(join(base, id, 'meta.json'))
+    const file = join(base, id, 'fr.md')
+    if (!existsSync(file)) throw new Error(`ressource ${id} : fr.md manquant`)
+    return { meta, document: parseDocument(readFileSync(file, 'utf8'), `${id}/fr.md`), directory: id }
+  })
+}
+
+/**
+ * Évaluation du niveau en IA : une auto-évaluation sur le site, sans appel au
+ * modèle. Il n'y en a qu'une, d'où un dossier unique et non une collection.
+ *
+ * Même partage que les ressources, et en français seul comme elles :
+ * `meta.json` porte la structure qui sert au calcul (questions, options et
+ * leurs points, bornes des niveaux, ressources recommandées), `fr.md` porte le
+ * texte, indexé par les identifiants déclarés dans `meta.json`.
+ */
+export function loadEvaluation() {
+  const base = join(ROOT, 'content/evaluation')
+  for (const name of ['meta.json', 'fr.md']) {
+    if (!existsSync(join(base, name))) throw new Error(`évaluation : ${name} manquant`)
+  }
+  return {
+    meta: readJson(join(base, 'meta.json')),
+    document: parseDocument(readFileSync(join(base, 'fr.md'), 'utf8'), 'evaluation/fr.md'),
+  }
+}

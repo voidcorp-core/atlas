@@ -1,0 +1,268 @@
+{
+  "questions": [
+    {
+      "id": "contexte",
+      "options": [
+        {
+          "id": "projets",
+          "points": 3
+        },
+        {
+          "id": "instructions",
+          "points": 2
+        },
+        {
+          "id": "texte-colle",
+          "points": 1
+        },
+        {
+          "id": "reexplique",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "consigne",
+      "options": [
+        {
+          "id": "une-phrase",
+          "points": 0
+        },
+        {
+          "id": "precisions",
+          "points": 1
+        },
+        {
+          "id": "cadre",
+          "points": 2
+        },
+        {
+          "id": "cadre-complet",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "donnees",
+      "options": [
+        {
+          "id": "au-feeling",
+          "points": 1
+        },
+        {
+          "id": "regle",
+          "points": 2
+        },
+        {
+          "id": "regle-et-reglages",
+          "points": 3
+        },
+        {
+          "id": "pas-de-regle",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "fiabilite",
+      "options": [
+        {
+          "id": "methode",
+          "points": 3
+        },
+        {
+          "id": "verifie",
+          "points": 2
+        },
+        {
+          "id": "sonne-faux",
+          "points": 1
+        },
+        {
+          "id": "air-sure",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "mode",
+      "options": [
+        {
+          "id": "toujours-pareil",
+          "points": 0
+        },
+        {
+          "id": "essaye",
+          "points": 1
+        },
+        {
+          "id": "active",
+          "points": 2
+        },
+        {
+          "id": "choisit",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "fichiers",
+      "options": [
+        {
+          "id": "copier-coller",
+          "points": 1
+        },
+        {
+          "id": "analyse",
+          "points": 2
+        },
+        {
+          "id": "fichiers-finis",
+          "points": 3
+        },
+        {
+          "id": "jamais",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "connecteurs",
+      "options": [
+        {
+          "id": "copier-coller",
+          "points": 0
+        },
+        {
+          "id": "regarde",
+          "points": 1
+        },
+        {
+          "id": "un-outil",
+          "points": 2
+        },
+        {
+          "id": "plusieurs",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "automatisation",
+      "options": [
+        {
+          "id": "plusieurs",
+          "points": 3
+        },
+        {
+          "id": "une-tourne",
+          "points": 2
+        },
+        {
+          "id": "abandonnee",
+          "points": 1
+        },
+        {
+          "id": "regarde",
+          "points": 1
+        },
+        {
+          "id": "a-la-main",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "reutilisation",
+      "options": [
+        {
+          "id": "fichier",
+          "points": 1
+        },
+        {
+          "id": "enregistrees",
+          "points": 2
+        },
+        {
+          "id": "competences",
+          "points": 3
+        },
+        {
+          "id": "historique",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "mesure",
+      "options": [
+        {
+          "id": "non",
+          "points": 0
+        },
+        {
+          "id": "pas-s-en-passer",
+          "points": 0
+        },
+        {
+          "id": "taches",
+          "points": 1
+        },
+        {
+          "id": "compare",
+          "points": 2
+        },
+        {
+          "id": "estime",
+          "points": 3
+        }
+      ]
+    }
+  ],
+  "niveaux": [
+    {
+      "id": "niveau-a",
+      "min": 0,
+      "max": 7,
+      "ressources": [
+        "les-heures-que-l-ia-vous-rend",
+        "votre-offre-en-une-phrase",
+        "reactiver-vos-anciens-clients"
+      ],
+      "module": null
+    },
+    {
+      "id": "niveau-b",
+      "min": 8,
+      "max": 15,
+      "ressources": [
+        "votre-client-ideal",
+        "des-devis-qui-signent",
+        "fixer-vos-prix"
+      ],
+      "module": null
+    },
+    {
+      "id": "niveau-c",
+      "min": 16,
+      "max": 23,
+      "ressources": [
+        "mettre-votre-savoir-faire-par-ecrit",
+        "deleguer-sans-tout-refaire",
+        "les-chiffres-a-suivre-chaque-semaine"
+      ],
+      "module": null
+    },
+    {
+      "id": "niveau-d",
+      "min": 24,
+      "max": 30,
+      "ressources": [
+        "voir-venir-votre-tresorerie",
+        "votre-plan-d-action-a-90-jours",
+        "preparer-un-rendez-vous-de-vente"
+      ],
+      "module": null
+    }
+  ]
+}

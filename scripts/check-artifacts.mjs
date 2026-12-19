@@ -9,16 +9,26 @@ import { execFileSync } from 'node:child_process'
 
 import { ROOT } from './load.mjs'
 
-const ARTIFACTS = ['prompts', 'cartographies', 'guides', 'tools', 'labels'].flatMap((resource) =>
-  ['fr', 'en'].map((locale) => `${resource}.${locale}.json`)
-)
+const ARTIFACTS = [
+  ...['prompts', 'cartographies', 'guides', 'tools', 'labels'].flatMap((resource) =>
+    ['fr', 'en'].map((locale) => `${resource}.${locale}.json`)
+  ),
+  // Ressources, leviers, métiers et évaluation : français seul.
+  'ressources.fr.json',
+  'leviers.fr.json',
+  'metiers.fr.json',
+  'evaluation.fr.json',
+]
 
-const changed = execFileSync('git', ['diff', '--name-only', '--', ...ARTIFACTS], {
-  cwd: ROOT,
-  encoding: 'utf8',
-})
-  .split('\n')
-  .filter(Boolean)
+const git = (...args) =>
+  execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean)
+
+// Un artefact neuf que personne n'a ajouté à l'index n'apparaît pas dans
+// `git diff` : il passerait le contrôle alors que le site ne le recevra jamais.
+const changed = [
+  ...git('diff', '--name-only', '--', ...ARTIFACTS),
+  ...git('ls-files', '--others', '--exclude-standard', '--', ...ARTIFACTS),
+]
 
 if (changed.length > 0) {
   console.error('Les artefacts ne correspondent pas à la source :\n')

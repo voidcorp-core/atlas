@@ -7,9 +7,19 @@
  */
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import YAML from 'yaml'
 
-import { LOCALES, ROOT, loadCartographies, loadGuides, loadPrompts, loadTools } from './load.mjs'
-import { LABELS } from './taxonomy.mjs'
+import {
+  LOCALES,
+  ROOT,
+  loadCartographies,
+  loadEvaluation,
+  loadGuides,
+  loadPrompts,
+  loadRessources,
+  loadTools,
+} from './load.mjs'
+import { LABELS, LEVIERS, METIERS } from './taxonomy.mjs'
 import { VARIABLES } from './variables.mjs'
 
 const byOrder = (a, b) => (a.meta?.order ?? a.order) - (b.meta?.order ?? b.order)
@@ -23,6 +33,7 @@ const prompts = loadPrompts().sort(byOrder)
 const guides = loadGuides().filter(({ meta }) => meta.draft !== true).sort(byOrder)
 const tools = loadTools().sort((a, b) => a.order - b.order)
 const cartographies = loadCartographies().filter(({ meta }) => meta.draft !== true).sort(byOrder)
+const ressources = loadRessources().filter(({ meta }) => meta.draft !== true).sort(byOrder)
 
 for (const locale of LOCALES) {
   const promptEntries = prompts.map(({ meta, locales }) => ({
@@ -109,8 +120,81 @@ for (const locale of LOCALES) {
   )
 }
 
+/**
+ * Le SKILL.md complet, tel qu'on l'installe dans Claude : un frontmatter YAML
+ * qui ne porte que `name` et `description`, puis les consignes. Le pliage des
+ * lignes est désactivé pour que la description tienne sur une seule ligne,
+ * lisible par un analyseur naïf autant que par un analyseur YAML.
+ */
+const skill = (name, description, body) =>
+  `---\n${YAML.stringify({ name, description }, { lineWidth: 0 })}---\n\n${body}\n`
+
+// Les ressources sont en français seul : un artefact, sans équivalent anglais.
+write(
+  'ressources.fr.json',
+  ressources.map(({ meta, document: { data, body } }) => ({
+    id: meta.id,
+    levier: meta.levier,
+    metiers: meta.metiers,
+    titre: data.titre,
+    accroche: data.accroche,
+    description: data.description,
+    gains: data.gains,
+    exemple: data.exemple,
+    essai: data.essai,
+    module: meta.module ?? null,
+    consignes: body,
+    skill: skill(meta.id, data.description, body),
+  }))
+)
+write(
+  'leviers.fr.json',
+  Object.entries(LEVIERS).map(([id, { libelle, renvoi }]) => ({ id, libelle, renvoi }))
+)
+// Libellés des métiers, pour le filtre du catalogue : le site ne les duplique pas.
+write(
+  'metiers.fr.json',
+  Object.entries(METIERS).map(([id, libelle]) => ({ id, libelle }))
+)
+
+// L'évaluation du niveau en IA : structure et texte fusionnés, dans l'ordre de
+// meta.json, qui est l'ordre d'affichage. Le site n'a qu'à additionner les
+// points des options choisies et prendre le niveau dont les bornes, incluses,
+// contiennent la somme ; il affiche l'écart des questions où la personne a peu
+// de points.
+const evaluation = loadEvaluation()
+const texte = evaluation.document.data
+write('evaluation.fr.json', {
+  titre: texte.titre,
+  accroche: texte.accroche,
+  intro: texte.intro,
+  questions: evaluation.meta.questions.map(({ id, options }) => ({
+    id,
+    libelle: texte.questions[id].libelle,
+    ecart: texte.questions[id].ecart,
+    options: options.map((option) => ({
+      id: option.id,
+      libelle: texte.questions[id].options[option.id],
+      points: option.points,
+    })),
+  })),
+  niveaux: evaluation.meta.niveaux.map((niveau) => ({
+    id: niveau.id,
+    nom: texte.niveaux[niveau.id].nom,
+    texte: texte.niveaux[niveau.id].texte,
+    min: niveau.min,
+    max: niveau.max,
+    ressources: niveau.ressources,
+    module: niveau.module,
+  })),
+})
+
 console.log(`prompts : ${prompts.length}`)
 console.log(`cartographies : ${cartographies.length}`)
 console.log(`guides  : ${guides.length}`)
 console.log(`outils  : ${tools.length}`)
-console.log(`artefacts : ${LOCALES.length * 5} fichiers`)
+console.log(`ressources : ${ressources.length}`)
+console.log(`leviers : ${Object.keys(LEVIERS).length}`)
+console.log(`metiers : ${Object.keys(METIERS).length}`)
+console.log(`evaluation : ${evaluation.meta.questions.length} questions`)
+console.log(`artefacts : ${LOCALES.length * 5 + 4} fichiers`)

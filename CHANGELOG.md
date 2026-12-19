@@ -2,6 +2,48 @@
 
 Toutes les modifications notables de ce projet seront documentées dans ce fichier.
 
+## [3.7.0](https://github.com/voidcorp-core/atlas/compare/v3.6.0...v3.7.0) (2026-12-18)
+
+
+### Ajouté
+
+* **evaluation:** une évaluation plus experte, qui montre ce qui manque ([#59](https://github.com/voidcorp-core/atlas/issues/59)) ([1971fe5](https://github.com/voidcorp-core/atlas/commit/1971fe5401df0575fa4bad03b03af19814ddc818))
+
+## [3.6.0](https://github.com/voidcorp-core/atlas/compare/v3.5.0...v3.6.0) (2026-12-18)
+
+
+### Ajouté
+
+* **evaluation:** l'évaluation du niveau en IA, sans appel au modèle ([#57](https://github.com/voidcorp-core/atlas/issues/57)) ([838816c](https://github.com/voidcorp-core/atlas/commit/838816ccc832a44231caed4b38b305f08c16b221))
+
+## [3.5.0](https://github.com/voidcorp-core/atlas/compare/v3.4.0...v3.5.0) (2026-12-18)
+
+
+### Ajouté
+
+* **ressources:** lot 3, savoir où vous en êtes et où vous allez ([#55](https://github.com/voidcorp-core/atlas/issues/55)) ([bd9b725](https://github.com/voidcorp-core/atlas/commit/bd9b7250b3c09c368c974a8d0640f0c5734a713a))
+
+## [3.4.0](https://github.com/voidcorp-core/atlas/compare/v3.3.0...v3.4.0) (2026-12-18)
+
+
+### Ajouté
+
+* **ressources:** lot 2, trois ressources pour gagner du temps ([#53](https://github.com/voidcorp-core/atlas/issues/53)) ([caf16e9](https://github.com/voidcorp-core/atlas/commit/caf16e98c8727d02a64cbdfbc0b78ff4d7aadce2))
+
+## [3.3.0](https://github.com/voidcorp-core/atlas/compare/v3.2.0...v3.3.0) (2026-12-18)
+
+
+### Ajouté
+
+* **ressources:** lot 1, six ressources pour trouver des clients et vendre plus ([#51](https://github.com/voidcorp-core/atlas/issues/51)) ([fd7963b](https://github.com/voidcorp-core/atlas/commit/fd7963bdddbeb3e53ae2afa44cbca62673407eec))
+
+## [3.2.0](https://github.com/voidcorp-core/atlas/compare/v3.1.0...v3.2.0) (2026-12-17)
+
+
+### Ajouté
+
+* **ressources:** type ressource livré en skill, et pilote « Fixer vos prix » ([#48](https://github.com/voidcorp-core/atlas/issues/48)) ([8c6fc21](https://github.com/voidcorp-core/atlas/commit/8c6fc2113dffbeda4bd92b16436b380e784296e9))
+
 ## [3.1.0](https://github.com/voidcorp-core/atlas/compare/v3.0.1...v3.1.0) (2026-10-30)
 
 

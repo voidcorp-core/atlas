@@ -1,0 +1,341 @@
+{
+  "titre": "Évaluer votre niveau en IA",
+  "accroche": "Où vous en êtes vraiment avec l'IA, et ce qui vous manque encore pour qu'elle travaille pour vous.",
+  "intro": "Chaque question porte sur ce que vous faites déjà avec l'IA, et le résultat montre ce qui vous manque encore. Vos réponses restent dans votre navigateur : seul le niveau obtenu est compté, sans vous identifier.",
+  "questions": [
+    {
+      "id": "contexte",
+      "libelle": "Vos assistants d'IA connaissent-ils votre entreprise sans que vous ayez à la réexpliquer ?",
+      "ecart": "Sans contexte, l'assistant répond pour une entreprise moyenne, pas pour la vôtre. Avec un projet, chaque réponse part de vos clients, de vos prix et de votre ton.",
+      "options": [
+        {
+          "id": "projets",
+          "libelle": "J'ai un projet par sujet, c'est-à-dire un espace où l'assistant garde mes documents, mes prix et mon ton",
+          "points": 3
+        },
+        {
+          "id": "instructions",
+          "libelle": "J'ai rempli ses instructions personnalisées, c'est-à-dire un texte sur moi qu'il lit avant chaque conversation",
+          "points": 2
+        },
+        {
+          "id": "texte-colle",
+          "libelle": "Je colle un texte de présentation, les jours où j'y pense",
+          "points": 1
+        },
+        {
+          "id": "reexplique",
+          "libelle": "Je lui réexplique tout à chaque fois, comme à un stagiaire qui change tous les lundis",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "consigne",
+      "libelle": "Quand vous confiez une tâche importante à l'IA, que contient votre demande ?",
+      "ecart": "Une demande d'une phrase obtient une réponse passe-partout, à reprendre presque en entier. Avec le contexte, un exemple et vos critères, la première version part de ce que vous attendez.",
+      "options": [
+        {
+          "id": "une-phrase",
+          "libelle": "Une phrase, et je croise les doigts",
+          "points": 0
+        },
+        {
+          "id": "precisions",
+          "libelle": "Une phrase et quelques précisions",
+          "points": 1
+        },
+        {
+          "id": "cadre",
+          "libelle": "Le contexte, le résultat attendu et sa forme (un email, un tableau, une liste)",
+          "points": 2
+        },
+        {
+          "id": "cadre-complet",
+          "libelle": "Tout cela, plus un exemple, ce qui fera dire que c'est réussi, et la consigne de me poser ses questions avant de répondre",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "donnees",
+      "libelle": "Qu'est-ce que vous ne mettez jamais dans un assistant d'IA ?",
+      "ecart": "Sans règle, un fichier clients ou un chiffre confidentiel peut partir là où vous ne le voulez pas. Avec une règle et des réglages vérifiés, vous confiez vos dossiers en connaissance de cause.",
+      "options": [
+        {
+          "id": "au-feeling",
+          "libelle": "J'évite ce qui me semble sensible, au feeling",
+          "points": 1
+        },
+        {
+          "id": "regle",
+          "libelle": "Ni données de clients, ni chiffres confidentiels",
+          "points": 2
+        },
+        {
+          "id": "regle-et-reglages",
+          "libelle": "J'ai une règle claire, et j'ai vérifié les réglages de mon compte : si mes conversations servent à entraîner l'IA, et ce que garde l'historique",
+          "points": 3
+        },
+        {
+          "id": "pas-de-regle",
+          "libelle": "Rien de particulier. Mon fichier clients y est peut-être déjà passé en entier",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "fiabilite",
+      "libelle": "Comment savez-vous qu'une réponse de l'IA est fausse ?",
+      "ecart": "L'IA se trompe avec le même aplomb que quand elle a raison, et un chiffre inventé peut finir chez un client. En sachant la vérifier, vous pouvez lui confier des sujets qui comptent.",
+      "options": [
+        {
+          "id": "methode",
+          "libelle": "Je lui demande ses sources ou une recherche sur le web, je lui fais relire sa réponse dans une seconde demande, et je sais sur quels sujets elle se trompe le plus",
+          "points": 3
+        },
+        {
+          "id": "verifie",
+          "libelle": "Je vérifie les chiffres, les noms et les sources avant de m'en servir",
+          "points": 2
+        },
+        {
+          "id": "sonne-faux",
+          "libelle": "Je le repère quand ça sonne faux",
+          "points": 1
+        },
+        {
+          "id": "air-sure",
+          "libelle": "Difficile à dire. Elle a l'air tellement sûre d'elle",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "mode",
+      "libelle": "Choisissez-vous l'outil ou le mode de l'assistant selon la tâche ?",
+      "ecart": "Le mode par défaut répond vite, même quand la question demandait de chercher ou de raisonner. Le bon mode vous rend une recherche avec ses sources, un raisonnement posé ou un tableau.",
+      "options": [
+        {
+          "id": "toujours-pareil",
+          "libelle": "J'utilise toujours le même, de la même façon",
+          "points": 0
+        },
+        {
+          "id": "essaye",
+          "libelle": "J'ai essayé un autre mode une fois, pour voir. Puis retour aux habitudes",
+          "points": 1
+        },
+        {
+          "id": "active",
+          "libelle": "J'active la recherche sur le web ou l'analyse de fichiers quand la tâche le demande",
+          "points": 2
+        },
+        {
+          "id": "choisit",
+          "libelle": "Je choisis le modèle, c'est-à-dire la version de l'IA, et le mode selon la tâche : raisonnement poussé, recherche, analyse de tableau, image",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "fichiers",
+      "libelle": "L'IA travaille-t-elle sur vos documents : devis, tableaux, contrats, emails ?",
+      "ecart": "Sans vos fichiers, l'IA travaille à l'aveugle et vous recopiez tout à la main. Avec eux, elle compare des devis, résume un contrat ou vous rend un tableau à relire avant de l'envoyer.",
+      "options": [
+        {
+          "id": "copier-coller",
+          "libelle": "J'en ai copié-collé un extrait, une fois ou deux",
+          "points": 1
+        },
+        {
+          "id": "analyse",
+          "libelle": "Je lui donne régulièrement des fichiers à analyser",
+          "points": 2
+        },
+        {
+          "id": "fichiers-finis",
+          "libelle": "Elle me rend des fichiers finis, un tableur ou un document, que j'utilise après relecture",
+          "points": 3
+        },
+        {
+          "id": "jamais",
+          "libelle": "Non. Mes documents et elle ne se sont jamais rencontrés",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "connecteurs",
+      "libelle": "Votre assistant est-il relié à vos outils (messagerie, agenda, documents partagés), c'est-à-dire autorisé à y lire ce dont il a besoin ?",
+      "ecart": "Sans lien, vous faites le messager entre vos emails, votre agenda et l'assistant. Relié, il retrouve lui-même un échange ou un rendez-vous et prépare la suite.",
+      "options": [
+        {
+          "id": "copier-coller",
+          "libelle": "Relié ? Je fais déjà du copier-coller entre les deux, c'est un lien, non ?",
+          "points": 0
+        },
+        {
+          "id": "regarde",
+          "libelle": "J'ai regardé comment faire, sans aller au bout",
+          "points": 1
+        },
+        {
+          "id": "un-outil",
+          "libelle": "J'en ai relié un, et je m'en sers",
+          "points": 2
+        },
+        {
+          "id": "plusieurs",
+          "libelle": "Plusieurs, et l'assistant va chercher l'information lui-même",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "automatisation",
+      "libelle": "Une tâche répétitive tourne-t-elle avec l'IA sans que vous ayez à la lancer ?",
+      "ecart": "Sans automatisation, c'est-à-dire un enchaînement qui se lance seul, chaque relance et chaque tri d'emails repasse par vous. Avec Make, Zapier ou n8n, la tâche part seule et l'IA y fait sa part.",
+      "options": [
+        {
+          "id": "plusieurs",
+          "libelle": "Plusieurs tournent seules, et je vérifie régulièrement qu'elles font le bon travail",
+          "points": 3
+        },
+        {
+          "id": "une-tourne",
+          "libelle": "Au moins une tourne seule aujourd'hui",
+          "points": 2
+        },
+        {
+          "id": "abandonnee",
+          "libelle": "J'en ai monté au moins une, qui ne tourne plus",
+          "points": 1
+        },
+        {
+          "id": "regarde",
+          "libelle": "J'ai regardé des outils comme Make, Zapier ou n8n, sans rien monter",
+          "points": 1
+        },
+        {
+          "id": "a-la-main",
+          "libelle": "Oui : moi, tous les lundis, à la main",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "reutilisation",
+      "libelle": "Vos meilleures demandes sont-elles réutilisables, par vous ou par quelqu'un d'autre ?",
+      "ecart": "Une bonne demande refaite de mémoire perd ses meilleurs détails, et personne d'autre ne peut s'en servir. Enregistrée, elle repart chaque fois de sa meilleure version, pour vous comme pour votre équipe.",
+      "options": [
+        {
+          "id": "fichier",
+          "libelle": "J'en garde quelques-unes dans un fichier",
+          "points": 1
+        },
+        {
+          "id": "enregistrees",
+          "libelle": "Elles sont enregistrées dans l'assistant, par exemple dans un projet, ou dans un GPT ou un Gem, c'est-à-dire un assistant réglé une fois pour une tâche précise",
+          "points": 2
+        },
+        {
+          "id": "competences",
+          "libelle": "Elles sont installées comme compétences (des « skills », que l'assistant applique de lui-même quand la tâche s'y prête) ou partagées avec mon équipe, avec des exemples",
+          "points": 3
+        },
+        {
+          "id": "historique",
+          "libelle": "Je repars de zéro. Ma meilleure demande dort quelque part dans l'historique",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "mesure",
+      "libelle": "Savez-vous ce que l'IA vous rapporte ?",
+      "ecart": "Sans mesure, vous ne savez ni où l'IA vous fait gagner du temps, ni où elle vous en coûte. En l'estimant tâche par tâche, vous savez quoi lui confier ensuite.",
+      "options": [
+        {
+          "id": "non",
+          "libelle": "Non, je n'ai jamais regardé",
+          "points": 0
+        },
+        {
+          "id": "pas-s-en-passer",
+          "libelle": "Je sais juste que je ne pourrais plus m'en passer",
+          "points": 0
+        },
+        {
+          "id": "taches",
+          "libelle": "Je sais quelles tâches vont plus vite avec elle",
+          "points": 1
+        },
+        {
+          "id": "compare",
+          "libelle": "J'ai comparé, sur quelques tâches, le temps qu'elles prennent avec et sans elle",
+          "points": 2
+        },
+        {
+          "id": "estime",
+          "libelle": "J'ai estimé le temps gagné tâche par tâche, et je choisis où l'utiliser ensuite",
+          "points": 3
+        }
+      ]
+    }
+  ],
+  "niveaux": [
+    {
+      "id": "niveau-a",
+      "nom": "L'essentiel reste à installer",
+      "texte": "La plupart des pratiques de cette évaluation ne sont pas encore installées chez vous. Ce qui vous manque, juste en dessous, part de vos propres réponses : c'est par là que l'on commence. Ces trois ressources mettent l'IA tout de suite au travail sur votre entreprise : le temps qu'elle peut vous rendre, la phrase qui présente votre offre et le message pour vos anciens clients.",
+      "min": 0,
+      "max": 7,
+      "ressources": [
+        "les-heures-que-l-ia-vous-rend",
+        "votre-offre-en-une-phrase",
+        "reactiver-vos-anciens-clients"
+      ],
+      "module": null
+    },
+    {
+      "id": "niveau-b",
+      "nom": "Des pratiques commencées, à approfondir",
+      "texte": "Vous avez déjà commencé plusieurs pratiques. Sur l'ensemble de cette évaluation, au moins la moitié peuvent encore aller plus loin. Au-delà, l'IA peut porter des sujets qui pèsent sur vos ventes, à condition de lui donner le bon contexte et de vérifier ce qu'elle rend. Ces trois ressources partent de vos clients, de vos devis et de vos prix, là où une réponse précise compte le plus.",
+      "min": 8,
+      "max": 15,
+      "ressources": [
+        "votre-client-ideal",
+        "des-devis-qui-signent",
+        "fixer-vos-prix"
+      ],
+      "module": null
+    },
+    {
+      "id": "niveau-c",
+      "nom": "Une pratique étendue, à pousser plus loin",
+      "texte": "Vous avez commencé plus de la moitié des pratiques de cette évaluation. Sur l'ensemble, au moins trois peuvent encore aller plus loin. Au-delà, l'IA fait plus qu'accélérer votre travail : reliée à vos outils et nourrie de votre savoir-faire, elle peut porter une partie du travail des autres. Ces trois ressources vous aident à mettre votre savoir-faire par écrit, à déléguer sans tout refaire, puis à suivre les bons chiffres chaque semaine.",
+      "min": 16,
+      "max": 23,
+      "ressources": [
+        "mettre-votre-savoir-faire-par-ecrit",
+        "deleguer-sans-tout-refaire",
+        "les-chiffres-a-suivre-chaque-semaine"
+      ],
+      "module": null
+    },
+    {
+      "id": "niveau-d",
+      "nom": "Une pratique avancée",
+      "texte": "Vous avez commencé la plupart des pratiques de cette évaluation, sinon toutes, et au moins quatre vont déjà aussi loin qu'elle le mesure. Au-delà, l'IA peut vous aider à regarder devant vous, pas seulement à aller plus vite. Ces trois ressources portent sur votre trésorerie des prochains mois, votre plan d'action et vos prochains rendez-vous de vente.",
+      "min": 24,
+      "max": 30,
+      "ressources": [
+        "voir-venir-votre-tresorerie",
+        "votre-plan-d-action-a-90-jours",
+        "preparer-un-rendez-vous-de-vente"
+      ],
+      "module": null
+    }
+  ]
+}
