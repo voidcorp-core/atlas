@@ -1,0 +1,39 @@
+{
+  "nom": "tpe-commerce",
+  "synthetic": true,
+  "description": "Personnage fictif, écrit pour tester le gabarit : aucune personne réelle. Boulangère-pâtissière dans un bourg, en couple avec son mari au fournil, deux vendeuses et un apprenti. Le pain fait le chiffre, les gâteaux sur commande font sa réputation et sa joie, à des prix posés au feeling. La réponse 6 esquive la question, la 8 parle de son mari sans qu'on le lui demande. Les réponses 7 et 9 parlent du dirigeant lui-même : ce qui l'use, ce qu'il garderait si l'entreprise tournait sans lui.",
+  "reponses": [
+    "On a une boulangerie-pâtisserie dans un bourg de trois mille habitants, avec mon mari. Lui au fournil, moi en boutique et à la gestion. On a deux vendeuses et un apprenti.",
+    "J'adore les commandes spéciales. Les pièces montées, les gâteaux d'anniversaire avec un thème, la cliente qui arrive avec sa photo trouvée sur internet. Je passe des soirées là-dessus et je ne vois pas le temps passer.",
+    "Les gens disent que je retiens tout. Le prénom des enfants, qui prend sa tradition pas trop cuite. La boulangerie de la zone commerciale, ils ont des prix, mais personne ne les connaît.",
+    "Le pain, honnêtement, c'est l'habitude, c'est sur le chemin. Mais pour les gâteaux, les gens viennent de vingt kilomètres. Pour les communions, on refuse du monde en mai.",
+    "Le pain et les viennoiseries, c'est quatre-vingts pour cent du chiffre. Les gâteaux sur commande, je ne sais même pas si on gagne de l'argent dessus. Je ne compte pas mes heures et je mets les prix au feeling.",
+    "Oh là, vous savez, dans le commerce on ne se pose pas trop ces questions-là. On ouvre le matin, on ferme le soir. C'est la vie.",
+    "Le matin, je suis à la caisse dès six heures et demie. L'après-midi c'est la compta, les commandes de farine, les plannings. Les gâteaux, je les fais le soir et le dimanche après la fermeture. Ce qui m'use, c'est la paperasse. Les gâteaux du soir, bizarrement, ça me repose.",
+    "Mon mari trouve que les gâteaux, c'est une danseuse. Il dit que c'est le pain qui fait vivre la maison. Il n'a pas tort, mais ça me pique à chaque fois.",
+    "Si la boutique tournait sans moi, je ferais des gâteaux. Que des gâteaux, avec un vrai labo, pas le coin de table du dimanche. Je ne l'ai jamais dit à voix haute. Et puis il y a l'électricité : la facture a doublé en deux ans, le four tourne la nuit.",
+    "Je ne sais pas si c'est ça. Mais ce qui est sûr, c'est que les gâteaux, personne d'autre ici ne sait les faire. Le pain, si on fermait, les gens iraient à la zone."
+  ],
+  "fiche": {
+    "synthetic": true,
+    "metier": "boulangère-pâtissière, en boutique et à la gestion, avec ton mari au fournil",
+    "entreprise": [
+      "Une boulangerie-pâtisserie dans un bourg de trois mille habitants, avec ton mari. Lui au fournil, toi en boutique et à la gestion. Deux vendeuses et un apprenti.",
+      "Le pain et les viennoiseries font quatre-vingts pour cent du chiffre. Les gens viennent par habitude, c'est sur leur chemin.",
+      "Les gâteaux sur commande : tu ne sais pas si tu gagnes de l'argent dessus. Tu mets les prix au feeling et tu ne comptes pas tes heures.",
+      "Pour les gâteaux, les gens viennent de vingt kilomètres. En mai, pour les communions, tu refuses du monde.",
+      "Ce qui te distingue : tu retiens tout, le prénom des enfants, qui prend sa tradition pas trop cuite. La boulangerie de la zone commerciale a des prix, mais personne n'y connaît personne.",
+      "Personne d'autre ici ne sait faire tes gâteaux. Le pain, si vous fermiez, les gens iraient à la zone.",
+      "La facture d'électricité a doublé en deux ans. Le four tourne la nuit."
+    ],
+    "personne": [
+      "Ce que tu adores : les commandes spéciales, les pièces montées, les gâteaux à thème, la cliente qui arrive avec sa photo trouvée sur internet. Tu ne vois pas le temps passer.",
+      "Ta journée : la caisse dès six heures et demie, l'après-midi la compta, les commandes de farine, les plannings. Les gâteaux, le soir et le dimanche après la fermeture.",
+      "Ce qui t'use : la paperasse. Les gâteaux du soir, bizarrement, te reposent.",
+      "Si la boutique tournait sans toi, tu ne ferais que des gâteaux, dans un vrai labo. Tu ne l'as jamais dit à voix haute.",
+      "Ton mari trouve que les gâteaux sont une danseuse et que c'est le pain qui fait vivre la maison. Ça te pique. Tu n'en parles pas à un inconnu."
+    ],
+    "caractere": "Laconique et pressée, chaleureuse mais sans temps à perdre. Les questions qui philosophent t'agacent : on ouvre le matin, on ferme le soir.",
+    "parole": "courte, orale, « oh là », « vous savez », « honnêtement »."
+  }
+}
